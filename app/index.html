@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b16">
-<title>128bitcalculator</title>
+<title>Calculatorpix</title>
 <meta name="description" content="A pixel graphing calculator: scientific math, graphing, stats, and conversions for cooking, distance, weight, temperature and more.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -176,12 +176,12 @@
   body .th-sheet{font-family:'Jersey 15',sans-serif}
 </style>
 <script src="theme.js" data-app="calc" data-accent="orange" data-second="teal" data-third="blue" data-lcd data-mount="header .tools"></script>
-<script src="art.js"></script>
+<script src="art.js" data-scene="train" data-emoji></script>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="logo"><i data-spr="calc"></i>128BITCALC</div>
+    <div class="logo"><i data-spr="calc"></i>CALCULATORPIX</div>
     <div class="tools"><button class="mode" id="angleBtn" title="Angle mode">DEG</button></div>
   </header>
 
@@ -509,7 +509,7 @@ function press(act){
   renderSci(); renderLcd();
   if (act === 'enter'){
     if (lastErr){ if (!CALM.matches) replay($('screen'), 'shake', 350); if (navigator.vibrate) try { navigator.vibrate([20, 40, 20]); } catch {} }
-    else if (solved){ rollIn(history[history.length - 1].a); ART.train(); }
+    else if (solved){ rollIn(history[history.length - 1].a); ART.go(); }
   }
 }
 // Keys that need a little sense: continuing from an answer, swapping operators, one dot per number.

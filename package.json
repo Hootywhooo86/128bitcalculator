@@ -2,7 +2,7 @@
   "name": "128bitcalculator",
   "version": "1.0.0",
   "private": true,
-  "description": "128bitcalculator: the web app lives in app/; android/ wraps it as an offline Android app with Capacitor.",
+  "description": "Calculatorpix: the web app lives in app/; android/ wraps it as an offline Android app with Capacitor.",
   "scripts": {
     "sync": "cap sync android",
     "apk": "cap sync android && cd android && ./gradlew assembleDebug"

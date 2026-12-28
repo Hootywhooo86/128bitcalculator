@@ -1,6 +1,6 @@
 {
-  "name": "128bitcalculator",
-  "short_name": "128CALC",
+  "name": "Calculatorpix",
+  "short_name": "Calculatorpix",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
