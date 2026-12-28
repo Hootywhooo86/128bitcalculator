@@ -3,25 +3,28 @@ Run from the repo root: python3 tools/make_icons.py"""
 import glob, os
 from PIL import Image
 
+# The calculator sprite from app/art.js, in the default theme's colours.
 GLYPH = [
-    '..############..',
-    '.#oooooooooooo#.',
-    '.#o##########o#.',
-    '.#o#ssssssss#o#.',
-    '.#o##########o#.',
-    '.#oooooooooooo#.',
-    '.#o##o##o##oo#. ',
-    '.#o##o##o##ee#. ',
-    '.#oooooooooooo#.',
-    '.#o##o##o##ee#. ',
-    '.#o##o##o##ee#. ',
-    '.#oooooooooooo#.',
-    '.#o##o##o##ee#. ',
-    '.#oooooooooooo#.',
-    '..############..',
+    '..kkkkkkkkkkkk..',
+    '.kOOOOOOOOOOook.',
+    '.kOkkkkkkkkkkqk.',
+    '.kOklllllllLkqk.',
+    '.kOkllLlLLlLkqk.',
+    '.kOkllLlLllLkqk.',
+    '.kOkkkkkkkkkkqk.',
+    '.kOooooooooooqk.',
+    '.kowWowWowWoTtk.',
+    '.kogsogsogsotdk.',
+    '.kooooooooooqqk.',
+    '.kowWowWowWoRrk.',
+    '.kogsogsogsoruk.',
+    '.kqqqqqqqqqqqqk.',
+    '..kkkkkkkkkkkk..',
     '................',
 ]
-COLOURS = {'#': (160, 94, 0, 255), 'o': (255, 159, 28, 255), 's': (184, 201, 154, 255), 'e': (45, 212, 191, 255)}
+COLOURS = {k: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for k, h in {
+    'k': '0a0a12', 'O': 'ffcc87', 'o': 'ff9f1c', 'q': 'ac6c22', 'l': 'b8c99a', 'L': '1e2a12', 'w': 'ffffff', 'W': 'd5d9ec',
+    'g': '9aa0bd', 's': '5b6080', 'T': '96eadf', 't': '2dd4bf', 'd': '1e7a7e', 'R': 'ff9a8a', 'r': 'ee4b4b', 'u': '9c1f3c'}.items()}
 
 RES = 'android/app/src/main/res'
 BG = (11, 11, 22, 255)
@@ -61,4 +64,14 @@ for p in glob.glob(f'{RES}/drawable*/splash.png'):
 bgxml = f'{RES}/values/ic_launcher_background.xml'
 if os.path.exists(bgxml):
     open(bgxml, 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0B0B16</color>\n</resources>\n')
+# Web icon: one rect per run of same-coloured pixels.
+rects = []
+for y, row in enumerate(GLYPH):
+    x = 0
+    while x < 16:
+        n = 1
+        while x + n < 16 and row[x + n] == row[x]: n += 1
+        if row[x] in COLOURS: rects.append('<rect x="%d" y="%d" width="%d" height="1" fill="#%02x%02x%02x"/>' % (x + 4, y + 4, n, *COLOURS[row[x]][:3]))
+        x += n
+open('app/icon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges"><rect width="24" height="24" fill="#0b0b16"/>' + ''.join(rects) + '</svg>\n')
 print('icons ok')
