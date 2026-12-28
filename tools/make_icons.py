@@ -1,30 +1,24 @@
-"""Builds the Android launcher icons and splash screens from a 16x16 pixel glyph.
-Run from the repo root: python3 tools/make_icons.py"""
-import glob, os
+"""Builds the Android launcher icons, splash screens and web icon from one of the sprites in
+app/art.js. Run from the repo root: python3 tools/make_icons.py"""
+import glob, os, re
 from PIL import Image
 
-# The calculator sprite from app/art.js, in the default theme's colours.
-GLYPH = [
-    '..kkkkkkkkkkkk..',
-    '.kOOOOOOOOOOook.',
-    '.kOkkkkkkkkkkqk.',
-    '.kOklllllllLkqk.',
-    '.kOkllLlLLlLkqk.',
-    '.kOkllLlLllLkqk.',
-    '.kOkkkkkkkkkkqk.',
-    '.kOooooooooooqk.',
-    '.kowWowWowWoTtk.',
-    '.kogsogsogsotdk.',
-    '.kooooooooooqqk.',
-    '.kowWowWowWoRrk.',
-    '.kogsogsogsoruk.',
-    '.kqqqqqqqqqqqqk.',
-    '..kkkkkkkkkkkk..',
-    '................',
-]
-COLOURS = {k: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for k, h in {
-    'k': '0a0a12', 'O': 'ffcc87', 'o': 'ff9f1c', 'q': 'ac6c22', 'l': 'b8c99a', 'L': '1e2a12', 'w': 'ffffff', 'W': 'd5d9ec',
-    'g': '9aa0bd', 's': '5b6080', 'T': '96eadf', 't': '2dd4bf', 'd': '1e7a7e', 'R': 'ff9a8a', 'r': 'ee4b4b', 'u': '9c1f3c'}.items()}
+SPRITE, ACCENT, SECOND, THIRD = 'calc', '#ff9f1c', '#2dd4bf', '#38bdf8'  # sprite name, then the app's default theme colours
+
+ART = open('app/art.js').read()
+rows = re.search(r"\n    " + SPRITE + r": `\n(.*?)`", ART, re.S).group(1).split('\n')
+GLYPH = [r.ljust(16, '.') for r in rows + [''] * (16 - len(rows))]
+
+def hexed(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+def ink(css):  # the few CSS colour forms art.js uses
+    named = {'accent': ACCENT, 'second': SECOND, 'third': THIRD, 'lcd': '#b8c99a', 'lcd-ink': '#1e2a12'}
+    m = re.match(r"color-mix\(in srgb,var\(--(\w+)\) (\d+)%,(#\w+)\)", css)
+    if m:
+        a, t, b = hexed(named[m[1]]), int(m[2]) / 100, hexed(m[3] if len(m[3]) == 7 else '#' + ''.join(c * 2 for c in m[3][1:]))
+        return tuple(round(x * t + y * (1 - t)) for x, y in zip(a, b)) + (255,)
+    m = re.match(r"var\(--([\w-]+)\)", css)
+    return hexed(named[m[1]] if m else css) + (255,)
+COLOURS = {k: ink(c) for k, c in re.findall(r"(\w): '([^']+)'", ART[ART.index('const INKS'):ART.index('const ICONS')])}
 
 RES = 'android/app/src/main/res'
 BG = (11, 11, 22, 255)

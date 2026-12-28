@@ -1,6 +1,6 @@
 name: Android APK
 
-# Builds the 128bitcalculator Android app on every push that touches it. Pushes to main also
+# Builds the Calculatorpix Android app on every push that touches it. Pushes to main also
 # publish the APK to the "android-latest" release, linked from the landing page.
 on:
   push:
@@ -43,12 +43,15 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk 128bitcalculator.apk
+        # 128bitcalculator.apk is the old name, kept as a copy so old links still get the latest build.
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk Calculatorpix.apk
+          cp Calculatorpix.apk 128bitcalculator.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: 128bitcalculator-apk
-          path: 128bitcalculator.apk
+          name: Calculatorpix-apk
+          path: Calculatorpix.apk
 
       - name: Publish to the android-latest release
         if: github.ref == 'refs/heads/main'
@@ -56,6 +59,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view android-latest >/dev/null 2>&1 || gh release create android-latest \
-            --title "128bitcalculator for Android" --latest \
-            --notes "Download **128bitcalculator.apk** on your Android phone and open it to install (allow installs from your browser when asked). This release is rebuilt automatically from main."
-          gh release upload android-latest 128bitcalculator.apk --clobber
+            --title "Calculatorpix for Android" --latest \
+            --notes "Download **Calculatorpix.apk** on your Android phone and open it to install (allow installs from your browser when asked). This release is rebuilt automatically from main."
+          gh release upload android-latest Calculatorpix.apk 128bitcalculator.apk --clobber
+          gh release edit android-latest --title "Calculatorpix for Android" --notes "Download **Calculatorpix.apk** on your Android phone and open it to install (allow installs from your browser when asked). 128bitcalculator.apk is the same app under its old name. This release is rebuilt automatically from main."
