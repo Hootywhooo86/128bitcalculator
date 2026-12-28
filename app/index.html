@@ -29,37 +29,43 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
-  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:'Jersey 15','Inter',system-ui,sans-serif;overflow-x:hidden;font-synthesis:none}
+  .spr{display:block;width:32px;height:32px;shape-rendering:crispEdges}
+  .gl{display:inline-block;width:1em;height:1em;shape-rendering:crispEdges;vertical-align:-.125em}
+  sup{font-size:.62em;line-height:0;vertical-align:.55em}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--orange) 8%,transparent) 1px,transparent 1px);background-size:22px 22px}
   .px{font-family:'Press Start 2P',monospace}
-  .app{max-width:480px;margin:0 auto;padding:12px 12px 110px;position:relative}
+  .app{max-width:480px;margin:0 auto;padding:12px;position:relative}
   .tools{display:flex;gap:8px;align-items:center}
-  header{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 12px}
-  .logo{display:flex;align-items:center;gap:10px;font-family:'Press Start 2P',monospace;font-size:12px}
-  .logo i{width:26px;height:26px;background:var(--orange);display:grid;place-items:center;font-style:normal;font-size:13px;box-shadow:0 3px 0 var(--orange-deep)}
-  .mode{font-family:'Press Start 2P',monospace;font-size:9px;background:var(--key);color:var(--teal);border:none;padding:8px 10px;box-shadow:0 3px 0 #000;cursor:pointer}
+  header{position:relative;height:84px;margin-bottom:10px;padding:10px 10px 0;display:flex;align-items:flex-start;justify-content:space-between;overflow:hidden;background:var(--bg)}
+  header::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--line);pointer-events:none}
+  .scene{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated;border:0;background:none;pointer-events:none}
+  .logo,.tools{position:relative;z-index:1}
+  .logo{display:flex;align-items:center;gap:8px;font-family:'Press Start 2P',monospace;font-size:12px;height:32px;text-shadow:2px 0 0 var(--bg),-2px 0 0 var(--bg),0 2px 0 var(--bg),0 -2px 0 var(--bg),2px 2px 0 var(--bg)}
+  .mode,.tools .th-btn{height:32px;font-family:'Press Start 2P',monospace;font-size:9px;background:var(--key);color:var(--teal);border:2px solid var(--bg);padding:0 8px;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--key) 70%,#fff),inset 0 -2px 0 rgba(0,0,0,.4);cursor:pointer;display:grid;place-items:center}
+  .tools .th-btn{padding:0 5px}.tools .th-btn .spr{width:16px;height:16px}
   .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:3px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:8;padding-bottom:env(safe-area-inset-bottom);padding-left:max(0px,calc(50% - 240px));padding-right:max(0px,calc(50% - 240px))}
-  .tabs button{background:none;border:none;padding:10px 0 12px;font-family:'Press Start 2P',monospace;font-size:7px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer}
-  .tabs button span{font-size:18px;font-family:system-ui}
+  .tabs button{background:none;border:none;padding:7px 0 10px;font-family:'Press Start 2P',monospace;font-size:7px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+  .tabs button span{filter:grayscale(.85) brightness(.75)}
   .tabs button.on{color:var(--orange)}
-  .tabs button.on span{transform:translateY(-2px)}
+  .tabs button.on span{transform:translateY(-2px);filter:none}
   .view{display:none}.view.on{display:block}
-  .card{background:var(--panel);border:3px solid var(--line);padding:12px;box-shadow:6px 6px 0 #000;margin-bottom:14px}
+  .card{border:12px solid transparent;border-image:var(--frame) 6 fill/12px/0 stretch;background:var(--panel) padding-box;image-rendering:pixelated;padding:4px 2px;margin-bottom:12px}
   /* ---------- calculator: big display + big pixel keys ---------- */
-  #v-calc{--avail:calc(100vh - 132px - var(--sat) - var(--sab));--avail:calc(100dvh - 132px - var(--sat) - var(--sab))}
+  #v-calc{--avail:calc(100vh - 180px - var(--sat) - var(--sab));--avail:calc(100dvh - 180px - var(--sat) - var(--sab))}
   #v-calc.on{display:flex;flex-direction:column;gap:10px;min-height:var(--avail)}
-  .screen{position:relative;flex:1 1 auto;min-height:120px;background:var(--lcd);color:var(--lcd-ink);border:4px solid var(--bg);box-shadow:inset 0 0 0 3px var(--lcd-edge),6px 6px 0 #000;padding:12px 14px 14px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Press Start 2P',monospace;overflow:hidden}
+  .screen{position:relative;flex:1 1 auto;min-height:120px;color:var(--lcd-ink);border:12px solid transparent;border-image:var(--bezel) 12 fill/24px/0 stretch;background:var(--lcd) padding-box;image-rendering:pixelated;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;font-family:'Press Start 2P',monospace;overflow:hidden}
   .sbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px;flex:0 0 auto}
   .screen .grow{flex:1 1 auto;min-height:6px}
-  .sbar button{background:none;border:2px solid currentColor;color:var(--lcd-ink);font-family:'Press Start 2P',monospace;font-size:9px;padding:7px 8px;cursor:pointer;opacity:.85}
+  .sbar button{display:flex;align-items:center;gap:6px;height:30px;background:none;border:2px solid currentColor;color:var(--lcd-ink);font-family:'Press Start 2P',monospace;font-size:9px;padding:0 8px;cursor:pointer;opacity:.85}
   .sbar button.on{background:var(--lcd-ink);color:var(--lcd)}
   .sbar .tags{font-size:8px;opacity:.7;display:flex;gap:8px}
   .prevq{font-size:clamp(10px,3vw,14px);text-align:right;opacity:.55;min-height:1.5em;word-break:break-all;cursor:pointer;flex:0 0 auto}
-  .expr{font-size:var(--fs,40px);text-align:right;word-break:break-all;line-height:1.3;max-height:3.95em;overflow-y:auto;scrollbar-width:none;flex:0 1 auto;min-height:1.3em}
+  .expr{cursor:text;font-size:var(--fs,40px);text-align:right;word-break:break-all;line-height:1.3;max-height:3.95em;overflow-y:auto;scrollbar-width:none;flex:0 1 auto;min-height:1.3em}
   .expr .cursor{display:inline-block;width:.14em;height:1em;background:var(--lcd-ink);vertical-align:-.12em;animation:blink 1s steps(1) infinite;margin-left:2px}
   .preview{font-size:clamp(14px,4.4vw,22px);text-align:right;opacity:.6;min-height:1.5em;margin-top:8px;word-break:break-all;flex:0 0 auto}
   .preview.err{color:#8a1212;opacity:.9}
-  .hist{position:absolute;inset:0;background:var(--lcd);padding:58px 14px 14px;overflow-y:auto;display:none;font-size:12px;line-height:1.6;z-index:1}
+  .hist{position:absolute;inset:3px;background:var(--lcd);padding:46px 8px 10px;overflow-y:auto;display:none;font-size:12px;line-height:1.6;z-index:1}
   .hist.open{display:block}
   .screen.hist-open .prevq,.screen.hist-open .expr,.screen.hist-open .preview,.screen.hist-open .tags{visibility:hidden}
   .hist .h{padding:9px 0;border-bottom:2px dashed color-mix(in srgb,var(--lcd-ink) 30%,transparent);cursor:pointer;word-break:break-all}
@@ -67,123 +73,115 @@
   .hist .none{opacity:.6;text-align:center;margin-top:24px;line-height:1.8}
   .hist .clr{display:block;margin:14px auto 0;background:none;border:2px solid currentColor;color:var(--lcd-ink);font-family:'Press Start 2P',monospace;font-size:9px;padding:8px 10px;cursor:pointer}
   @keyframes blink{50%{opacity:0}}
-  /* stepped "pixel-rounded" corners */
-  .pk{--c:8px;clip-path:polygon(0 var(--c),calc(var(--c)/2) var(--c),calc(var(--c)/2) calc(var(--c)/2),var(--c) calc(var(--c)/2),var(--c) 0,calc(100% - var(--c)) 0,calc(100% - var(--c)) calc(var(--c)/2),calc(100% - var(--c)/2) calc(var(--c)/2),calc(100% - var(--c)/2) var(--c),100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)/2) calc(100% - var(--c)),calc(100% - var(--c)/2) calc(100% - var(--c)/2),calc(100% - var(--c)) calc(100% - var(--c)/2),calc(100% - var(--c)) 100%,var(--c) 100%,var(--c) calc(100% - var(--c)/2),calc(var(--c)/2) calc(100% - var(--c)/2),calc(var(--c)/2) calc(100% - var(--c)),0 calc(100% - var(--c)))}
   .sci{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   #v-calc.sci-on .sci{display:grid}
-  .sci button{--c:6px;font-family:'Press Start 2P',monospace;font-size:clamp(9px,2.9vw,13px);height:clamp(34px,calc(var(--avail) * .066),50px);border:none;background:var(--line);color:var(--teal);box-shadow:inset 0 -4px 0 rgba(0,0,0,.3);cursor:pointer;user-select:none;-webkit-user-select:none}
-  .sci button.on{background:var(--blue);color:var(--bg)}
-  .sci.shift button.alt{color:var(--blue)}
-  .pad{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(44px,calc((var(--avail) * .62 - 28px) / 5),100px);gap:clamp(7px,2vw,11px)}
-  #v-calc.sci-on .pad{grid-auto-rows:clamp(40px,calc((var(--avail) * .5 - 28px) / 5),86px)}
-  .pad button{font-family:'Press Start 2P',monospace;font-size:clamp(20px,6.6vw,34px);border:none;background:var(--key);color:var(--ink);box-shadow:inset 0 -7px 0 rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.07);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-  .pad button:active,.sci button:active{transform:translateY(3px);filter:brightness(1.18)}
-  .pad button.op{background:color-mix(in srgb,var(--teal) 30%,var(--key));color:var(--ink)}
-  .pad button.ac{background:var(--blue);color:var(--bg)}
-  .pad button.eq{background:var(--orange);color:var(--bg)}
-  .pad button.del{font-family:system-ui,sans-serif;font-size:clamp(26px,7.6vw,38px)}
-  /* ---------- 128-bit pixel skin ---------- */
-  /* LCD: recessed dot-matrix glass with a faint pixel grid and ink shadow */
-  .screen{box-shadow:inset 0 0 0 3px var(--lcd-edge),inset 0 7px 0 rgba(0,0,0,.09),6px 6px 0 #000}
-  .screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
-    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.055) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.045) 0 1px,transparent 1px 3px)}
+  /* Keycaps are sprites from art.js, sliced so the corners, sheen and front wall never stretch. */
+  .key{--face:var(--face-num);--cap:var(--cap-num);--dn:var(--cap-num-dn);position:relative;border:1px solid transparent;border-image:var(--cap) 8 fill/16px/0 repeat stretch;image-rendering:pixelated;background:linear-gradient(var(--face),var(--face)) center 6px/calc(100% - 10px) calc(100% - 18px) no-repeat;padding:0 0 6px;font-family:'Press Start 2P',monospace;line-height:1;color:var(--ink);text-shadow:0 2px 0 rgba(0,0,0,.45);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
+  .key .gl{filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+  .key.hit,.key:active{border-image-source:var(--dn);padding:6px 0 0}
+  .key:focus-visible,.btn:focus-visible,.cats button:focus-visible,.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+  .sci .key{--face:var(--face-fn);--cap:var(--cap-fn);--dn:var(--cap-fn-dn);font-size:clamp(10px,3vw,13px);height:clamp(32px,calc(var(--avail) * .066),50px);color:color-mix(in srgb,var(--teal) 70%,var(--ink))}
+  .sci .key.on{--face:var(--face-thi);--cap:var(--cap-thi);--dn:var(--cap-thi-dn);color:#0a0a12;text-shadow:none}
+  .sci.shift .key.alt{color:color-mix(in srgb,var(--blue) 70%,var(--ink))}
+  .pad{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(44px,calc((var(--avail) * .62 - 28px) / 5),100px);gap:clamp(6px,1.8vw,10px)}
+  #v-calc.sci-on .pad{grid-auto-rows:clamp(38px,calc((var(--avail) * .47 - 28px) / 5),86px)}
+  #v-calc.sci-on .screen{padding:2px 6px 4px}
+  #v-calc.sci-on .preview{margin-top:2px}
+  /* short phones: with the scientific keys open, the header gives its height to the keypad */
+  @media (max-height:760px){
+    .tabs .spr{width:24px;height:24px}.tabs button{gap:4px;padding:5px 0 8px}
+    #v-calc{--avail:calc(100dvh - 166px - var(--sat) - var(--sab))}
+    .app:has(#v-calc.on.sci-on) header{height:48px;padding-top:8px;margin-bottom:6px}
+    #v-calc.sci-on{--avail:calc(100dvh - 126px - var(--sat) - var(--sab))}
+    #v-calc.sci-on.on{gap:6px}#v-calc.sci-on .grow{min-height:0}
+    #v-calc.sci-on .pad{gap:5px}#v-calc.sci-on .sci{gap:4px}
+  }
+  .pad .key{font-size:clamp(18px,5.8vw,28px)}
+  .pad .op{--face:var(--face-op);--cap:var(--cap-op);--dn:var(--cap-op-dn);color:color-mix(in srgb,var(--teal) 35%,var(--ink))}
+  .pad .ac{--face:var(--face-thi);--cap:var(--cap-thi);--dn:var(--cap-thi-dn);color:#0a0a12;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+  .pad .eq{--face:var(--face-acc);--cap:var(--cap-acc);--dn:var(--cap-acc-dn);color:#0a0a12;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+  .pad .paren{letter-spacing:-.1em;text-indent:-.1em;white-space:nowrap}
+  .pad .del svg{width:clamp(26px,7.4vw,34px);height:auto;fill:currentColor;shape-rendering:crispEdges;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45));vertical-align:middle}
+  .pad,.sci{position:relative}
+  /* ---------- motion: always in steps, never eased ---------- */
+  .screen::before{content:"";position:absolute;inset:3px;pointer-events:none;z-index:3;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 2px),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 2px)}
   .expr,.prevq,.preview,.hist{text-shadow:2px 2px 0 color-mix(in srgb,var(--lcd-ink) 16%,transparent)}
-  .led{display:inline-block;width:8px;height:8px;background:var(--lcd-ink);opacity:.75;animation:led 2.4s steps(1) infinite}
-  @keyframes led{0%,70%{opacity:.75}71%,100%{opacity:.2}}
-  /* Keys: pixel bevel (light top-left, dark bottom-right), a glint pixel and a hard drop shadow on the label */
-  .pad button,.sci button{position:relative;--hl:rgba(255,255,255,.16);--sh:rgba(0,0,0,.42);
-    box-shadow:inset 0 4px 0 var(--hl),inset 4px 0 0 rgba(255,255,255,.06),inset 0 -7px 0 var(--sh),inset -4px 0 0 rgba(0,0,0,.22);
-    text-shadow:0 3px 0 rgba(0,0,0,.4);transition:none}
-  #pad button,#sci button{background-image:linear-gradient(var(--hl),var(--hl)),linear-gradient(var(--hl),var(--hl));
-    background-size:8px 4px,4px 4px;background-position:10px 10px,10px 14px;background-repeat:no-repeat}
-  .pad button{font-size:clamp(18px,5.8vw,29px);line-height:1}
-  .sci button{box-shadow:inset 0 3px 0 var(--hl),inset 0 -5px 0 var(--sh),inset -3px 0 0 rgba(0,0,0,.2)}
-  #sci button{background-size:6px 3px,3px 3px;background-position:7px 7px,7px 10px}
-  .pad button.ac,.pad button.eq,.sci button.on{--hl:rgba(255,255,255,.38);--sh:rgba(0,0,0,.28);text-shadow:0 3px 0 rgba(0,0,0,.18)}
-  .pad button.op{color:color-mix(in srgb,var(--teal) 55%,var(--ink))}
-  /* Press: snaps down a few pixels and lights up, no smooth easing */
-  .pad button:active,.sci button:active{transform:none;filter:none}
-  .pad button.hit,.sci button.hit{transform:translateY(4px);filter:brightness(1.3);box-shadow:inset 0 2px 0 var(--hl),inset 0 -3px 0 var(--sh),inset -4px 0 0 rgba(0,0,0,.22)}
-  /* The = key glints every few seconds */
-  .pad button.eq::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 42%,rgba(255,255,255,.42) 42% 54%,transparent 54%);transform:translateX(-110%);animation:glint 4.5s steps(10) infinite}
-  @keyframes glint{0%,72%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
-  .pad button.del svg{width:clamp(26px,7.4vw,36px);height:auto;fill:currentColor;shape-rendering:crispEdges;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4));vertical-align:middle}
-  .pad{position:relative}
-  .spark{position:absolute;width:6px;height:6px;pointer-events:none;z-index:5;animation:spark .34s steps(5) forwards}
+  .expr .gl,.prevq .gl,.hist .gl{filter:drop-shadow(2px 2px 0 color-mix(in srgb,var(--lcd-ink) 16%,transparent))}
+  .spark{position:absolute;width:4px;height:4px;pointer-events:none;z-index:5;animation:spark .34s steps(5) forwards}
   @keyframes spark{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:0}}
-  /* LCD animations */
   .expr .pop{display:inline-block;animation:pop .18s steps(3)}
-  @keyframes pop{from{transform:scale(.4) translateY(-30%)}to{transform:none}}
+  @keyframes pop{from{transform:translateY(-35%);opacity:.3}to{transform:none;opacity:1}}
   .screen.shake{animation:shake .3s steps(6)}
   @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-  .screen::after{content:"";position:absolute;left:0;right:0;top:0;height:0;background:var(--lcd-ink);opacity:.85;pointer-events:none;z-index:4}
+  .screen::after{content:"";position:absolute;left:3px;right:3px;top:3px;height:0;background:var(--lcd-ink);opacity:.85;pointer-events:none;z-index:4}
   .screen.wipe::after{animation:wipe .32s steps(8)}
-  @keyframes wipe{0%{top:0;height:0}50%{top:0;height:100%}100%{top:100%;height:0}}
-  .screen.flash .expr{animation:flash .3s steps(3)}
-  @keyframes flash{0%{transform:translateY(-8px);opacity:.3}100%{transform:none;opacity:1}}
-  .screen.boot{animation:boot .55s steps(9)}
-  @keyframes boot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-  #v-calc.booting .pad button,#v-calc.booting .sci button{animation:drop .42s steps(6) backwards;animation-delay:calc(var(--i) * 22ms + 120ms)}
-  @keyframes drop{from{transform:translateY(-18px);opacity:0}to{transform:none;opacity:1}}
-  #v-calc.sci-open .sci button{animation:drop .3s steps(5) backwards;animation-delay:calc(var(--i) * 15ms)}
-  .tabs button.on span{animation:hop .5s steps(4)}
-  @keyframes hop{0%,100%{transform:translateY(-2px)}50%{transform:translateY(-7px)}}
-  .logo i{animation:bob 3s steps(2) infinite}
-  @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-2px)}}
-  @media (prefers-reduced-motion:reduce){
-    .led,.pad button.eq::after,.logo i,.tabs button.on span,.expr .pop,.screen.shake,.screen.wipe::after,.screen.flash .expr,.screen.boot,#v-calc.booting .pad button,#v-calc.booting .sci button,#v-calc.sci-open .sci button{animation:none}
-    .spark{display:none}
-  }
+  @keyframes wipe{0%{top:3px;height:0}50%{top:3px;height:calc(100% - 6px)}100%{top:calc(100% - 3px);height:0}}
+  .screen.boot{animation:boot .5s steps(9)}
+  @keyframes boot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  #v-calc.booting .pad .key{animation:drop .3s steps(5) backwards;animation-delay:calc(var(--i) * 16ms + 80ms)}
+  @keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+  #v-calc.sci-open .sci .key{animation:drop .25s steps(5) backwards;animation-delay:calc(var(--i) * 12ms)}
+  .tabs button.on span{animation:hop .4s steps(4)}
+  @keyframes hop{0%,100%{transform:translateY(-2px)}50%{transform:translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.spark{display:none}}
   /* graph */
   .fxrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
   .fxrow label{font-family:'Press Start 2P',monospace;font-size:9px;width:34px}
   .fxrow input[type=text]{flex:1}
-  .fxrow input[type=checkbox]{width:18px;height:18px;accent-color:var(--orange)}
-  input,select{background:var(--bg);border:3px solid var(--line);color:var(--ink);font-size:15px;padding:9px 10px;font-family:'Inter',sans-serif;width:100%;border-radius:0}
-  input:focus,select:focus{outline:none;border-color:var(--orange)}
-  canvas{display:block;width:100%;background:var(--lcd);border:4px solid var(--bg);image-rendering:pixelated;touch-action:none}
+  input,select,textarea{background:var(--bg);border:2px solid color-mix(in srgb,var(--line) 60%,#000);border-bottom-color:color-mix(in srgb,var(--line) 75%,#fff);border-right-color:color-mix(in srgb,var(--line) 75%,#fff);box-shadow:inset 2px 2px 0 rgba(0,0,0,.35);color:var(--ink);font-size:20px;padding:7px 10px;font-family:'Jersey 15','Inter',sans-serif;width:100%;border-radius:0;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+  select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:linear-gradient(var(--teal),var(--teal)),linear-gradient(var(--teal),var(--teal)),linear-gradient(var(--teal),var(--teal));background-size:12px 2px,8px 2px,4px 2px;background-position:right 10px top calc(50% - 2px),right 12px top calc(50% + 0px),right 14px top calc(50% + 2px);background-repeat:no-repeat;text-overflow:ellipsis}
+  .fxrow input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;padding:0;cursor:pointer}
+  .fxrow input[type=checkbox]:checked{background:linear-gradient(var(--orange),var(--orange)) center/14px 14px no-repeat var(--bg)}
+  #plot{display:block;width:100%;background:var(--lcd);border:4px solid #0a0a12;image-rendering:pixelated;touch-action:pan-y}
   .win{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-  .win label{font-size:10px;color:var(--muted);display:block;margin-bottom:3px;font-family:'Press Start 2P',monospace}
+  .win label{font-size:8px;color:var(--muted);display:block;margin-bottom:3px;font-family:'Press Start 2P',monospace}
   .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
-  .btn{font-family:'Press Start 2P',monospace;font-size:9px;padding:11px 12px;background:var(--key);color:var(--ink);border:none;box-shadow:0 4px 0 #000;cursor:pointer}
-  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
-  .btn.go{background:var(--orange);color:var(--bg);box-shadow:0 4px 0 var(--orange-deep)}
+  .btn{font-family:'Press Start 2P',monospace;font-size:9px;min-height:40px;padding:0 12px 6px;color:var(--ink);background:none;border:1px solid transparent;border-image:var(--cap-num) 8 fill/16px/0 repeat stretch;image-rendering:pixelated;white-space:nowrap;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.45);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn:active{border-image-source:var(--cap-num-dn);padding:6px 12px 0}
+  .btn.go{border-image-source:var(--cap-acc);color:#0a0a12;text-shadow:none}
+  .btn.go:active{border-image-source:var(--cap-acc-dn)}
+  .btn .spr{width:16px;height:16px}
   .trace{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--teal);margin-top:10px;min-height:14px;line-height:1.6}
   /* convert */
-  .cats{display:flex;gap:6px;overflow-x:auto;justify-content:safe center;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
-  .cats button{flex:0 0 auto;font-family:'Press Start 2P',monospace;font-size:8px;padding:10px;background:var(--key);color:var(--muted);border:3px solid var(--line);cursor:pointer}
-  .cats button.on{color:var(--bg);background:var(--teal);border-color:var(--teal-deep)}
+  .cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:12px}
+  .cats button{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:'Jersey 15',sans-serif;font-size:15px;line-height:1;padding:7px 0 8px;background:none;color:var(--muted);border:2px solid transparent;cursor:pointer}
+  .cats button.on{color:var(--ink);background:var(--key);border-color:var(--teal)}
   .convgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .convgrid .full{grid-column:span 2}
   .swap{justify-self:center;grid-column:span 2}
   .result{font-family:'Press Start 2P',monospace;font-size:16px;color:var(--orange);text-align:center;padding:16px 4px;word-break:break-all;line-height:1.5}
-  .all{list-style:none;font-size:14px;line-height:2}
+  .result small{display:block;font-size:10px;color:var(--muted);margin-bottom:6px}
+  .all{list-style:none;font-size:20px;line-height:1.75}
   .all li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line)}
-  .all li b{color:var(--teal);font-weight:600}
-  h3{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--teal);margin-bottom:10px;line-height:1.5;text-align:center}
-  .hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px;text-align:center}
-  textarea{background:var(--bg);border:3px solid var(--line);color:var(--ink);font-size:14px;padding:10px;width:100%;min-height:120px;font-family:'Inter',sans-serif;resize:vertical}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}
+  .all li b{color:var(--teal);font-weight:400}
+  h3{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--teal);margin-bottom:12px;line-height:1.5;display:flex;align-items:center;justify-content:center;gap:8px}
+  .hint{font-size:17px;color:var(--muted);line-height:1.5;margin-top:8px;text-align:center}
+  textarea{min-height:120px;line-height:1.5;resize:vertical}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:22px}
+  .lab{display:block;font-family:'Press Start 2P',monospace;font-size:8px;color:var(--muted);margin-bottom:5px}
   .stats div{background:var(--bg);padding:8px;border:2px solid var(--line)}
   .stats span{display:block;font-family:'Press Start 2P',monospace;font-size:7px;color:var(--muted);margin-bottom:5px}
-  .stats b{color:var(--orange)}
+  .stats b{color:var(--orange);font-weight:400;word-break:break-all}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--orange);color:var(--bg);font-family:'Press Start 2P',monospace;font-size:10px;padding:12px 16px;box-shadow:0 4px 0 var(--orange-deep);transition:transform .25s;z-index:10}
   .toast.show{transform:translateX(-50%) translateY(0)}
   /* Phones: stay clear of the status bar and the gesture bar. The Android app draws
      edge-to-edge and reports their sizes as --safe-area-inset-*; browsers use env(). */
   :root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
-  .app{padding-top:calc(14px + var(--sat));padding-bottom:calc(110px + var(--sab))}
+  .app{padding-top:calc(10px + var(--sat));padding-bottom:calc(76px + var(--sab))}
   .tabs{padding-bottom:var(--sab)}
   body::after{content:"";position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--bg);z-index:9;pointer-events:none}
   .toast{bottom:calc(96px + var(--sab));transform:translateX(-50%) translateY(calc(240px + var(--sab)))}
   .sheet{padding-bottom:calc(26px + var(--sab))}
+  body .th-sheet{font-family:'Jersey 15',sans-serif}
 </style>
 <script src="theme.js" data-app="calc" data-accent="orange" data-second="teal" data-third="blue" data-lcd data-mount="header .tools"></script>
+<script src="art.js"></script>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="logo"><i>🧮</i>128BITCALC</div>
+    <div class="logo"><i data-spr="calc"></i>128BITCALC</div>
     <div class="tools"><button class="mode" id="angleBtn" title="Angle mode">DEG</button></div>
   </header>
 
@@ -192,9 +190,9 @@
   <section class="view on" id="v-calc">
     <div class="screen" id="screen">
       <div class="sbar">
-        <button id="histBtn" title="History" aria-label="History">🕘 HISTORY</button>
-        <span class="tags"><span class="led" aria-hidden="true"></span><span id="stShift"></span><span id="stAngle"></span></span>
-        <button id="sciBtn" title="Scientific keys" aria-label="Scientific keys">SCI ⌄</button>
+        <button id="histBtn" title="History" aria-label="History"><i data-spr="clock"></i>HISTORY</button>
+        <span class="tags"><span id="stShift"></span><span id="stAngle"></span></span>
+        <button id="sciBtn" title="Scientific keys" aria-label="Scientific keys"></button>
       </div>
       <div class="hist" id="hist"></div>
       <div class="grow"></div>
@@ -211,7 +209,7 @@
     <div class="card">
       <h3>Y= FUNCTIONS</h3>
       <div id="fxlist"></div>
-      <canvas id="plot" width="456" height="320"></canvas>
+      <canvas id="plot" width="164" height="120" aria-label="Graph"></canvas>
       <div class="trace" id="trace">Drag or tap the graph to TRACE.</div>
       <div class="win">
         <div><label>XMIN</label><input id="xmin" type="number" value="-10"></div>
@@ -231,7 +229,7 @@
       <h3>TABLE</h3>
       <div class="win" style="grid-template-columns:1fr 1fr;margin-top:0">
         <div><label>TBLSTART</label><input id="tStart" type="number" value="-3"></div>
-        <div><label>ΔTBL</label><input id="tStep" type="number" value="1"></div>
+        <div><label>STEP</label><input id="tStep" type="number" value="1"></div>
       </div>
       <div id="table" style="margin-top:10px;overflow-x:auto"></div>
     </div>
@@ -245,17 +243,17 @@
         <div class="full"><input id="cIn" type="text" inputmode="decimal" value="1" aria-label="Amount"></div>
         <div><select id="cFrom" aria-label="From unit"></select></div>
         <div><select id="cTo" aria-label="To unit"></select></div>
-        <button class="btn swap" id="cSwap">⇅ SWAP</button>
+        <button class="btn swap" id="cSwap"><i data-spr="swap"></i>SWAP</button>
       </div>
       <div class="result" id="cOut">—</div>
       <ul class="all" id="cAll"></ul>
       <p class="hint" id="cHint"></p>
     </div>
     <div class="card">
-      <h3>🍳 RECIPE SCALER</h3>
+      <h3><i data-spr="pan"></i>RECIPE SCALER</h3>
       <div class="convgrid">
-        <div><label class="px" style="font-size:8px;color:var(--muted)">SERVES NOW</label><input id="rFrom" type="number" value="4" min="1"></div>
-        <div><label class="px" style="font-size:8px;color:var(--muted)">SERVES WANTED</label><input id="rTo" type="number" value="6" min="1"></div>
+        <div><label class="lab">SERVES NOW</label><input id="rFrom" type="number" value="4" min="1"></div>
+        <div><label class="lab">SERVES WANTED</label><input id="rTo" type="number" value="6" min="1"></div>
       </div>
       <textarea id="rIn" style="margin-top:10px" placeholder="One ingredient per line, e.g.&#10;2 cups flour&#10;1 1/2 tsp salt&#10;3/4 cup sugar&#10;2 eggs"></textarea>
       <ul class="all" id="rOut" style="margin-top:10px"></ul>
@@ -272,20 +270,20 @@
     <div class="card">
       <h3>QUICK MATH</h3>
       <div class="convgrid">
-        <div><label class="px" style="font-size:8px;color:var(--muted)">BILL $</label><input id="tipBill" type="number" value="50"></div>
-        <div><label class="px" style="font-size:8px;color:var(--muted)">TIP %</label><input id="tipPct" type="number" value="20"></div>
-        <div><label class="px" style="font-size:8px;color:var(--muted)">PEOPLE</label><input id="tipPpl" type="number" value="2" min="1"></div>
-        <div><label class="px" style="font-size:8px;color:var(--muted)">PERCENT OF</label><input id="pctOf" type="number" value="15"></div>
+        <div><label class="lab">BILL $</label><input id="tipBill" type="number" value="50"></div>
+        <div><label class="lab">TIP %</label><input id="tipPct" type="number" value="20"></div>
+        <div><label class="lab">PEOPLE</label><input id="tipPpl" type="number" value="2" min="1"></div>
+        <div><label class="lab">PERCENT OF</label><input id="pctOf" type="number" value="15"></div>
       </div>
       <ul class="all" id="tipOut" style="margin-top:10px"></ul>
     </div>
   </section>
 </div>
 <nav class="tabs">
-  <button data-v="calc" class="on"><span>🧮</span>CALC</button>
-  <button data-v="graph"><span>📈</span>GRAPH</button>
-  <button data-v="conv"><span>🍳</span>CONVERT</button>
-  <button data-v="stat"><span>📊</span>STAT</button>
+  <button data-v="calc" class="on"><span data-spr="calc"></span>CALC</button>
+  <button data-v="graph"><span data-spr="graph"></span>GRAPH</button>
+  <button data-v="conv"><span data-spr="pan"></span>CONVERT</button>
+  <button data-v="stat"><span data-spr="bars"></span>STAT</button>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -303,18 +301,20 @@ function fmt(n){
   if (typeof n !== 'number' || !isFinite(n)) return isNaN(n) ? 'ERR:DOMAIN' : (n > 0 ? '∞' : '-∞');
   if (n === 0) return '0';
   const a = Math.abs(n);
-  if (a >= 1e12 || a < 1e-9) return n.toExponential(8).replace(/\.?0+e/, 'e').replace('e+', 'E').replace('e', 'E');
-  return String(parseFloat(n.toPrecision(12)));
+  if (a >= 1e15 || a < 1e-9) return n.toExponential(8).replace(/\.?0+e/, 'e').replace('e+', 'E').replace('e', 'E');
+  return String(parseFloat(n.toPrecision(a >= 1e11 ? 15 : 12)));
 }
 
 /* ================= Expression engine ================= */
 // Recursive-descent parser: no eval. Supports + - * / ^ ! %, implicit multiplication,
 // functions, constants, Ans and variable x.
 let angle = store.get('angle', 'DEG');
-const toRad = v => angle === 'DEG' ? v * Math.PI / 180 : v;
+const toRad = v => angle === 'DEG' ? v % 360 * Math.PI / 180 : v;
+const snap = v => Math.abs(v) < 1e-15 ? 0 : v; // sin(180°) is 0, not 1.2E-16
 const fromRad = v => angle === 'DEG' ? v * 180 / Math.PI : v;
 function fact(n){
-  if (n < 0 || !Number.isInteger(n)) return gamma(n + 1);
+  if (n < 0 && Number.isInteger(n)) return NaN;
+  if (!Number.isInteger(n)) return gamma(n + 1);
   if (n > 170) return Infinity;
   let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
 }
@@ -324,13 +324,21 @@ function gamma(z){ // Lanczos
   let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i);
   const t = z + g + 0.5; return Math.sqrt(2 * Math.PI) * Math.pow(t, z + 0.5) * Math.exp(-t) * x;
 }
+// Multiplied out term by term, so ncr(300,2) works even though 300! is too big to hold.
+function pick(n, r, ordered){
+  if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0) return NaN;
+  if (r > n) return 0;
+  if (!ordered) r = Math.min(r, n - r);
+  let out = 1; for (let i = 1; i <= r && isFinite(out); i++) out = ordered ? out * (n - i + 1) : Math.round(out * (n - r + i) / i);
+  return out;
+}
 const FUNCS = {
-  sin: x => Math.sin(toRad(x)), cos: x => Math.cos(toRad(x)), tan: x => Math.tan(toRad(x)),
+  sin: x => snap(Math.sin(toRad(x))), cos: x => snap(Math.cos(toRad(x))), tan: x => snap(Math.cos(toRad(x))) === 0 ? NaN : snap(Math.tan(toRad(x))),
   asin: x => fromRad(Math.asin(x)), acos: x => fromRad(Math.acos(x)), atan: x => fromRad(Math.atan(x)),
   sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
   ln: Math.log, log: Math.log10, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs,
   exp: Math.exp, round: Math.round, floor: Math.floor, ceil: Math.ceil, int: Math.trunc,
-  ncr: (n, r) => fact(n) / (fact(r) * fact(n - r)), npr: (n, r) => fact(n) / fact(n - r),
+  ncr: (n, r) => pick(n, r), npr: (n, r) => pick(n, r, true),
   min: Math.min, max: Math.max, logb: (x, b) => Math.log(x) / Math.log(b), root: (x, n) => n % 2 === 1 && x < 0 ? -Math.pow(-x, 1 / n) : Math.pow(x, 1 / n),
   rand: () => Math.random()
 };
@@ -344,9 +352,9 @@ function tokenize(src){
     if (/\s/.test(c)){ i++; continue; }
     if (/[0-9.]/.test(c)){
       let j = i; while (j < src.length && /[0-9.]/.test(src[j])) j++;
-      if (src[j] === 'E' && /[-+0-9]/.test(src[j + 1] || '')){ j++; if (/[-+]/.test(src[j])) j++; while (j < src.length && /[0-9]/.test(src[j])) j++; }
+      if (src[j] === 'E'){ const ex = src.slice(j).match(/^E[-+]?\d+/); if (!ex) throw new Error('SYNTAX'); j += ex[0].length; } // "5E" is unfinished, not 5×e
       const num = src.slice(i, j);
-      if ((num.match(/\./g) || []).length > 1) throw new Error('SYNTAX');
+      if ((num.match(/\./g) || []).length > 1 || !/\d/.test(num)) throw new Error('SYNTAX');
       toks.push({ t: 'num', v: parseFloat(num) }); i = j; continue;
     }
     if (/[a-zA-Zπ]/.test(c)){
@@ -378,11 +386,12 @@ function tokenize(src){
 function parse(src){
   const toks = tokenize(src); let p = 0;
   const peek = () => toks[p], isOp = v => toks[p] && toks[p].t === 'op' && toks[p].v === v;
-  function expr(){ let n = term(); while (isOp('+') || isOp('-')){ const o = toks[p++].v, r = term(), l = n; n = o === '+' ? s => l(s) + r(s) : s => l(s) - r(s); } return n; }
+  // "100 + 10%" means 10% of the 100, like every phone and desk calculator.
+  function expr(){ let n = term(); while (isOp('+') || isOp('-')){ const o = toks[p++].v, r = term(), l = n, sg = o === '+' ? 1 : -1; n = r.pct ? s => { const a = l(s); return a + sg * a * r(s); } : s => l(s) + sg * r(s); } return n; }
   function term(){ let n = unary(); while (isOp('*') || isOp('/')){ const o = toks[p++].v, r = unary(), l = n; n = o === '*' ? s => l(s) * r(s) : s => { const d = r(s); if (d === 0) throw new Error('DIVIDE BY 0'); return l(s) / d; }; } return n; }
   function unary(){ if (isOp('-')){ p++; const n = unary(); return s => -n(s); } if (isOp('+')){ p++; return unary(); } return power(); }
   function power(){ const b = postfix(); if (isOp('^')){ p++; const e = unary(); return s => { const x = b(s), y = e(s); if (x < 0 && !Number.isInteger(y)){ const inv = 1 / y; if (Number.isInteger(inv) && inv % 2 === 1) return -Math.pow(-x, y); } return Math.pow(x, y); }; } return b; }
-  function postfix(){ let n = atom(); while (isOp('!') || isOp('%')){ const o = toks[p++].v, a = n; n = o === '!' ? s => fact(a(s)) : s => a(s) / 100; } return n; }
+  function postfix(){ let n = atom(); while (isOp('!') || isOp('%')){ const o = toks[p++].v, a = n; n = o === '!' ? s => fact(a(s)) : s => a(s) / 100; n.pct = o === '%'; } return n; }
   function atom(){
     const t = peek(); if (!t) throw new Error('SYNTAX');
     if (t.t === 'num'){ p++; return () => t.v; }
@@ -405,34 +414,42 @@ function parse(src){
   return fn;
 }
 
+/* ================= Pixel art ================= */
+document.querySelectorAll('[data-spr]').forEach(el => { el.innerHTML = ART.icon(el.dataset.spr); });
+document.querySelectorAll('.sbar .spr, h3 .spr').forEach(el => { el.style.width = el.style.height = '16px'; });
+ART.mount(document.querySelector('header'));
+document.addEventListener('DOMContentLoaded', () => { const b = document.querySelector('header .th-btn'); if (b) b.innerHTML = ART.icon('palette'); });
+
 /* ================= CALC view ================= */
-let entry = '', caret = 0, cleared = store.get('cleared', false), shift = false, ans = store.get('ans', 0), sciOn = store.get('sci', false), lastErr = '';
+let entry = '', caret = 0, cleared = store.get('cleared', false), shift = false, ans = store.get('ans', 0) ?? 0, sciOn = store.get('sci', false), lastErr = '';
 let history = store.get('history', []);
-// Main pad: [label, class, action]
+// Main pad: [label, class, action, spoken name]
 const PAD = [
-  ['AC', 'ac', 'clear'], ['( )', 'op', 'paren'], ['%', 'op', '%'], ['÷', 'op', '/'],
+  ['AC', 'ac', 'clear'], ['()', 'op paren', 'paren'], ['%', 'op', '%'], ['÷', 'op', '/'],
   ['7', '', '7'], ['8', '', '8'], ['9', '', '9'], ['×', 'op', '*'],
-  ['4', '', '4'], ['5', '', '5'], ['6', '', '6'], ['−', 'op', '-'],
+  ['4', '', '4'], ['5', '', '5'], ['6', '', '6'], [ART.glyph('minus'), 'op', '-', 'Minus'],
   ['1', '', '1'], ['2', '', '2'], ['3', '', '3'], ['+', 'op', '+'],
   ['0', '', '0'], ['.', '', '.'], ['⌫', 'del', 'del'], ['=', 'eq', 'enter']
 ];
 // Scientific keys: [label, action, 2nd label, 2nd action]
+const RT = ART.glyph('root'), PI = ART.glyph('pi');
 const SCI = [
-  ['2ND', 'shift'], ['DEG', 'mode'], ['sin', 'sin(', 'sin⁻¹', 'asin('], ['cos', 'cos(', 'cos⁻¹', 'acos('], ['tan', 'tan(', 'tan⁻¹', 'atan('],
-  ['√', 'sqrt(', '³√', 'cbrt('], ['x²', '^2', 'x⁻¹', '^-1'], ['xʸ', '^', 'ⁿ√', 'root('], ['ln', 'ln(', 'eˣ', 'e^('], ['log', 'log(', '10ˣ', '10^('],
-  ['π', 'π', 'e', 'e'], ['n!', '!', 'nCr', 'ncr('], ['EE', 'E', 'nPr', 'npr('], ['ANS', 'ans', 'rand', 'rand'], ['|x|', 'abs(', ',', ',']
+  ['2ND', 'shift'], ['DEG', 'mode'], ['sin', 'sin(', 'sin<sup>-1</sup>', 'asin('], ['cos', 'cos(', 'cos<sup>-1</sup>', 'acos('], ['tan', 'tan(', 'tan<sup>-1</sup>', 'atan('],
+  [RT, 'sqrt(', '<sup>3</sup>' + RT, 'cbrt('], ['x<sup>2</sup>', '^2', 'x<sup>-1</sup>', '^-1'], ['x<sup>y</sup>', '^', '<sup>n</sup>' + RT, 'root('], ['ln', 'ln(', 'e<sup>x</sup>', 'e^('], ['log', 'log(', '10<sup>x</sup>', '10^('],
+  [PI, 'π', 'e', 'e'], ['n!', '!', 'nCr', 'ncr('], ['EE', 'E', 'nPr', 'npr('], ['ANS', 'ans', 'rand', 'rand'], ['|x|', 'abs(', ',', ',']
 ];
+const SAY = { 'sqrt(': 'Square root', 'cbrt(': 'Cube root', '^2': 'Squared', '^-1': 'Reciprocal', '^': 'To the power of', 'root(': 'Nth root', 'e^(': 'e to the power of', '10^(': '10 to the power of', 'π': 'Pi' };
 function buildKeys(){
-  $('pad').innerHTML = PAD.map(([l, c, a], i) => `<button class="pk ${c}" data-i="${i}" style="--i:${i}" aria-label="${a === 'del' ? 'Backspace' : a === 'enter' ? 'Equals' : l}">${a === 'del' ? DEL_ICON : l}</button>`).join('');
+  $('pad').innerHTML = PAD.map(([l, c, a, say], i) => `<button class="key ${c}" data-i="${i}" style="--i:${i}" aria-label="${a === 'del' ? 'Backspace' : a === 'enter' ? 'Equals' : a === 'paren' ? 'Brackets' : say || l}">${a === 'del' ? DEL_ICON : l}</button>`).join('');
   $('pad').querySelectorAll('button').forEach(b => { b.addEventListener('click', () => press(PAD[+b.dataset.i][2])); b.addEventListener('pointerdown', keyFx); });
   renderSci();
 }
 function renderSci(){
   $('sci').classList.toggle('shift', shift);
-  $('sci').innerHTML = SCI.map(([l, a, l2], i) => `<button class="pk ${a === 'shift' && shift ? 'on' : ''} ${l2 ? 'alt' : ''}" data-i="${i}" style="--i:${i}">${a === 'mode' ? angle : shift && l2 ? l2 : l}</button>`).join('');
+  $('sci').innerHTML = SCI.map(([l, a, l2, a2], i) => `<button class="key ${a === 'shift' && shift ? 'on' : ''} ${l2 ? 'alt' : ''}" data-i="${i}" style="--i:${i}" ${SAY[shift && a2 ? a2 : a] ? `aria-label="${SAY[shift && a2 ? a2 : a]}"` : ''}>${a === 'mode' ? angle : shift && l2 ? l2 : l}</button>`).join('');
   $('sci').querySelectorAll('button').forEach(b => { b.addEventListener('click', () => { const k = SCI[+b.dataset.i]; press(shift && k[3] ? k[3] : k[1]); }); b.addEventListener('pointerdown', keyFx); });
 }
-function setSci(on){ if (on && !sciOn) replay($('v-calc'), 'sci-open', 700); sciOn = on; store.set('sci', on); $('v-calc').classList.toggle('sci-on', on); $('sciBtn').classList.toggle('on', on); $('sciBtn').textContent = on ? 'SCI ⌃' : 'SCI ⌄'; fitExpr(); }
+function setSci(on){ if (on && !sciOn) replay($('v-calc'), 'sci-open', 700); sciOn = on; store.set('sci', on); $('v-calc').classList.toggle('sci-on', on); $('sciBtn').classList.toggle('on', on); $('sciBtn').innerHTML = 'SCI' + ART.glyph(on ? 'up' : 'down'); fitExpr(); }
 $('sciBtn').onclick = () => setSci(!sciOn);
 /* ---------- pixel animations ---------- */
 const DEL_ICON = '<svg viewBox="0 0 16 11" aria-hidden="true"><rect x="5" y="0" width="11" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="10" width="11" height="1"/><rect x="15" y="1" width="1" height="9"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></svg>';
@@ -448,13 +465,12 @@ function keyFx(e){
   if (navigator.vibrate) try { navigator.vibrate(6); } catch {}
   if (CALM.matches) return;
   const host = b.closest('.pad') || b.closest('.sci'), hr = host.getBoundingClientRect(), br = b.getBoundingClientRect();
-  if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
   const x = (e.clientX || br.left + br.width / 2) - hr.left, y = (e.clientY || br.top + br.height / 2) - hr.top;
-  const cs = getComputedStyle(b), col = b.classList.contains('ac') || b.classList.contains('eq') ? cs.backgroundColor : cs.color;
+  const col = b.classList.contains('ac') ? 'var(--blue)' : b.classList.contains('eq') ? 'var(--orange)' : getComputedStyle(b).color;
   for (let k = 0; k < 6; k++){
     const sp = document.createElement('i'), ang = (k / 6) * Math.PI * 2 + Math.random() * .6, r = 26 + Math.random() * 22;
     sp.className = 'spark';
-    sp.style.cssText = `left:${x - 3}px;top:${y - 3}px;background:${col};--dx:${Math.round(Math.cos(ang) * r / 3) * 3}px;--dy:${Math.round(Math.sin(ang) * r / 3) * 3}px`;
+    sp.style.cssText = `left:${x - 2}px;top:${y - 2}px;background:${col};--dx:${Math.round(Math.cos(ang) * r / 2) * 2}px;--dy:${Math.round(Math.sin(ang) * r / 2) * 2}px`;
     host.appendChild(sp); setTimeout(() => sp.remove(), 380);
   }
 }
@@ -466,76 +482,110 @@ function rollIn(final){
   const el = $('expr'), cur = el.querySelector('.cursor')?.outerHTML || '';
   let n = 0;
   rollTimer = setInterval(() => {
-    if (++n > 6){ clearInterval(rollTimer); rollTimer = null; el.innerHTML = esc(final) + cur; return; }
-    el.innerHTML = esc(final.replace(/\d/g, () => (Math.random() * 10) | 0)) + cur;
+    if (++n > 6){ clearInterval(rollTimer); rollTimer = null; el.innerHTML = pretty(final) + cur; return; }
+    el.innerHTML = pretty(final.replace(/\d/g, () => (Math.random() * 10) | 0)) + cur;
   }, 45);
 }
 function insert(s){ entry = entry.slice(0, caret) + s + entry.slice(caret); caret += s.length; }
 // "( )" key: closes a bracket when one is open and the last thing typed can end a term, else opens one.
 function smartParen(){
   const before = entry.slice(0, caret), open = (before.match(/\(/g) || []).length - (before.match(/\)/g) || []).length;
-  insert(open > 0 && /[0-9.)π e!%]$/.test(before.replace(/ans$/, '1')) ? ')' : '(');
+  insert(open > 0 && /[0-9.)π e!%]$/.test(before.replace(/(ans|rand)$/, '1')) ? ')' : '(');
 }
 let popNext = false;
 function press(act){
-  if (rollTimer){ clearInterval(rollTimer); rollTimer = null; }
   const wasShift = shift; shift = false; lastErr = '';
-  const before = history.length;
+  let solved = false;
   switch (act){
     case 'shift': shift = !wasShift; break;
     case 'mode': toggleAngle(); break;
     case 'del': if (caret > 0){ const m = entry.slice(0, caret).match(/(asin\(|acos\(|atan\(|sqrt\(|cbrt\(|root\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|ncr\(|npr\(|ans|rand|.)$/); const n = m ? m[0].length : 1; entry = entry.slice(0, caret - n) + entry.slice(caret); caret -= n; } break;
     case 'clear': entry = ''; caret = 0; cleared = true; store.set('cleared', true); if (!CALM.matches) replay($('screen'), 'wipe', 400); break; // AC wipes the screen back to 0
     case 'paren': smartParen(); popNext = true; break;
-    case 'enter': run(); break;
+    case 'enter': solved = run(); break;
     default:
-      // An operator on an empty line continues from the last answer.
-      if (entry === '' && !cleared && ['+', '-', '*', '/', '^2', '^-1', '^', '!', '%'].includes(act) && history.length && !history[history.length - 1].err) insert(fmt(ans).replace('E', 'E'));
-      insert(act); popNext = true;
+      type(act); popNext = true;
   }
   renderSci(); renderLcd();
   if (act === 'enter'){
     if (lastErr){ if (!CALM.matches) replay($('screen'), 'shake', 350); if (navigator.vibrate) try { navigator.vibrate([20, 40, 20]); } catch {} }
-    else if (history.length > before){ if (!CALM.matches) replay($('screen'), 'flash', 350); rollIn(history[history.length - 1].a); }
+    else if (solved){ rollIn(history[history.length - 1].a); ART.train(); }
   }
 }
-function pretty(s){ return esc(s).replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−').replace(/sqrt\(/g, '√(').replace(/cbrt\(/g, '³√(').replace(/ans/g, 'Ans'); }
+// Keys that need a little sense: continuing from an answer, swapping operators, one dot per number.
+function type(k){
+  const before = entry.slice(0, caret);
+  if (/^[-+*\/^!%]/.test(k)){
+    if (entry === ''){
+      if (!cleared && history.length) insert(carry(history[history.length - 1].a, /^[\^!%]/.test(k)));
+      else if (!/^[-+]/.test(k)) insert('0');
+    } else if (/^[-+*\/]$/.test(k)){ // 5 + × 3 → 5 × 3, but 5 × −3 stays
+      const ops = before.match(/[-+*\/]+$/);
+      if (ops && !(k === '-' && /^[*\/]$/.test(ops[0]))){ entry = before.slice(0, -ops[0].length) + entry.slice(caret); caret -= ops[0].length; }
+    }
+  }
+  if (k === '.'){ const run = before.match(/[\d.]*$/)[0]; if (run.includes('.') || /^\d*\./.test(entry.slice(caret))) return; if (!run) k = '0.'; }
+  if (k === 'E' && !/[\d.]$/.test(before)) k = '1E';
+  insert(k);
+}
+// The last answer as something you can keep typing after. Full precision goes in as Ans
+// (so 1÷3 =, ×3 = gives 1), and negatives get brackets when a power follows: (−5)² is 25.
+function carry(shown, power){
+  const n = parseFloat(shown.replace('E', 'e'));
+  if (n !== ans) return 'ans';
+  return n < 0 && power ? `(${shown})` : shown;
+}
+// An entry as display cells: what each piece looks like, and which characters it stands for.
+function cells(s){
+  const out = [], re = /sqrt\(|cbrt\(|ans|rand|./gs; let m;
+  const LOOK = { 'sqrt(': [RT + '(', 2], 'cbrt(': ['<sup>3</sup>' + RT + '(', 3], ans: ['Ans', 3], rand: ['rand', 4], '*': ['×', 1], '/': ['÷', 1], '-': [ART.glyph('minus'), 1], 'π': [PI, 1] };
+  while ((m = re.exec(s))){ const [html, w] = LOOK[m[0]] || [esc(m[0]), 1]; out.push({ html, w, at: m.index, end: m.index + m[0].length }); }
+  return out;
+}
+const pretty = s => cells(s).map(c => c.html).join('');
 function evalEntry(src){ try { const a = parse(src)({ x: 0, ans }); return typeof a === 'number' && !isNaN(a) ? a : null; } catch { return null; } }
 function run(){
   const src = entry.trim();
-  if (!src) return;
+  if (!src) return false;
   let a, err = null;
-  try { a = parse(src)({ x: 0, ans }); if (typeof a !== 'number' || isNaN(a)) err = 'ERR:DOMAIN'; }
+  try { a = parse(src)({ x: 0, ans }); if (typeof a !== 'number' || isNaN(a)) err = 'ERR:DOMAIN'; else if (!isFinite(a)) err = 'ERR:OVERFLOW'; }
   catch (e){ err = 'ERR:' + e.message; }
-  if (err){ lastErr = err; renderLcd(); return; } // keep the expression so it can be fixed
-  history.push({ q: src, a: fmt(a) });
+  if (err){ lastErr = err; return false; } // keep the expression so it can be fixed
+  // r: the same sum with Ans spelled out, so recalling it later gives the same answer.
+  history.push({ q: src, a: fmt(a), r: src.replace(/ans/g, `(${String(ans).replace('e', 'E')})`) });
   if (history.length > 80) history.shift();
   ans = a; store.set('ans', ans); store.set('history', history);
   entry = ''; caret = 0; cleared = false; store.set('cleared', false);
-  const solved = store.get('solved.' + new Date().toDateString(), 0) + 1;
-  store.set('solved.' + new Date().toDateString(), solved);
-  if (solved === 5) toast('QUEST: FIVE A DAY ✔ +25 XP');
+  const day = new Date().toDateString(), q = store.get('solved', {}), n = q.day === day ? q.n + 1 : 1;
+  store.set('solved', { day, n });
+  if (n === 5) toast('QUEST: FIVE A DAY +25 XP');
+  return true;
 }
+// Older versions saved one of these per day, forever.
+try { Object.keys(localStorage).filter(k => k.startsWith('128calc.solved.')).forEach(k => localStorage.removeItem(k)); } catch {}
 // Shrink the big number to fit the screen width (pixel font is monospaced).
 function fitExpr(){
-  const el = $('expr'), w = el.clientWidth || 300, len = Math.max(1, el.textContent.length);
+  const el = $('expr'), w = el.clientWidth || 300, len = Math.max(1, cells(entry || el.dataset.shown || '0').reduce((n, c) => n + c.w, .3));
   const max = Math.min(sciOn ? 38 : 46, w / 6.5), size = Math.max(16, Math.min(max, w / len));
   el.style.setProperty('--fs', size.toFixed(1) + 'px');
 }
 function renderLcd(){
+  clearInterval(rollTimer); rollTimer = null; // typing wins over an answer still rolling in
   const last = cleared ? null : history[history.length - 1];
   if (entry){
-    $('prevq').innerHTML = last ? `${pretty(last.q)} = ${esc(last.a)}` : '';
-    let head = pretty(entry.slice(0, caret));
-    if (popNext && head && !CALM.matches) head = head.slice(0, -1) + `<span class="pop">${head.slice(-1)}</span>`;
+    $('prevq').innerHTML = last ? `${pretty(last.q)} = ${pretty(last.a)}` : '';
+    const cs = cells(entry), k = cs.findLastIndex(c => c.end <= caret), pop = popNext && !CALM.matches;
     popNext = false;
-    $('expr').innerHTML = `${head}<span class="cursor"></span>${pretty(entry.slice(caret))}`;
-    const v = /[^0-9.]/.test(entry) ? evalEntry(entry) : null;
+    const cur = '<span class="cursor"></span>';
+    $('expr').innerHTML = (k < 0 ? cur : '') + cs.map((c, i) => `<span data-at="${c.end}" ${pop && i === k ? 'class="pop"' : ''}>${c.html}</span>${i === k ? cur : ''}`).join('');
+    const v = /[^0-9.]/.test(entry) && !/rand/.test(entry) ? evalEntry(entry) : null;
     $('preview').className = 'preview' + (lastErr ? ' err' : '');
-    $('preview').textContent = lastErr || (v !== null ? '= ' + fmt(v) : '');
+    $('preview').textContent = lastErr || '';
+    if (!lastErr && v !== null && isFinite(v)) $('preview').innerHTML = '= ' + pretty(fmt(v));
   } else {
     $('prevq').innerHTML = last ? `${pretty(last.q)} =` : '';
-    $('expr').innerHTML = (last ? esc(last.a) : '0') + '<span class="cursor"></span>';
+    $('expr').dataset.shown = last ? last.a : '0';
+    $('expr').innerHTML = pretty(last ? last.a : '0') + '<span class="cursor"></span>';
     $('preview').className = 'preview'; $('preview').textContent = '';
   }
   $('stShift').textContent = shift ? '2ND' : '';
@@ -543,12 +593,20 @@ function renderLcd(){
   fitExpr();
   $('expr').scrollTop = $('expr').scrollHeight;
 }
-$('prevq').onclick = () => { const last = history[history.length - 1]; if (last && !entry){ entry = last.q; caret = entry.length; renderLcd(); } };
+function recall(){ const last = history[history.length - 1]; if (last){ entry = last.r || last.q; caret = entry.length; renderLcd(); } }
+$('prevq').onclick = () => { if (!entry) recall(); };
+// Tap the sum to move the cursor there and fix a typo in the middle.
+$('expr').onclick = e => {
+  if (!entry) return;
+  const c = e.target.closest('[data-at]'); let at = entry.length;
+  if (c){ const r = c.getBoundingClientRect(); at = e.clientX > r.left + r.width / 2 ? +c.dataset.at : +(c.previousElementSibling?.classList.contains('cursor') ? c.previousElementSibling.previousElementSibling : c.previousElementSibling)?.dataset.at || 0; }
+  caret = at; renderLcd();
+};
 function renderHist(){
   $('hist').innerHTML = history.length
-    ? [...history].reverse().map((h, k) => `<div class="h" data-i="${history.length - 1 - k}">${pretty(h.q)}<span class="a">= ${esc(h.a)}</span></div>`).join('') + '<button class="clr" id="histClr">CLEAR HISTORY</button>'
+    ? [...history].reverse().map((h, k) => `<div class="h" data-i="${history.length - 1 - k}">${pretty(h.q)}<span class="a">= ${pretty(h.a)}</span></div>`).join('') + '<button class="clr" id="histClr">CLEAR HISTORY</button>'
     : '<div class="none">No calculations yet.<br>Your history shows up here.</div>';
-  $('hist').querySelectorAll('.h').forEach(d => d.onclick = () => { insert(history[+d.dataset.i].a); toggleHist(false); renderLcd(); });
+  $('hist').querySelectorAll('.h').forEach(d => d.onclick = () => { const a = history[+d.dataset.i].a; if (!a.includes('∞')) insert(entry && a[0] === '-' ? `(${a})` : a); toggleHist(false); renderLcd(); });
   const c = $('histClr'); if (c) c.onclick = () => { history = []; store.set('history', history); renderHist(); renderLcd(); };
 }
 function toggleHist(on = !$('hist').classList.contains('open')){ $('hist').classList.toggle('open', on); $('screen').classList.toggle('hist-open', on); $('histBtn').classList.toggle('on', on); if (on) renderHist(); }
@@ -558,7 +616,7 @@ $('angleBtn').textContent = angle;
 $('angleBtn').addEventListener('click', toggleAngle);
 window.addEventListener('resize', fitExpr);
 document.addEventListener('keydown', e => {
-  if (!$('v-calc').classList.contains('on')) return;
+  if (!$('v-calc').classList.contains('on') || document.querySelector('.th-modal.open')) return;
   if (e.target.matches('input,textarea,select')) return;
   if (e.metaKey || e.ctrlKey) return;
   const k = e.key;
@@ -567,18 +625,18 @@ document.addEventListener('keydown', e => {
   else if (k === 'Escape'){ if ($('hist').classList.contains('open')) toggleHist(false); else press('clear'); }
   else if (k === 'ArrowLeft'){ caret = Math.max(0, caret - 1); renderLcd(); }
   else if (k === 'ArrowRight'){ caret = Math.min(entry.length, caret + 1); renderLcd(); }
-  else if (k === 'ArrowUp'){ const last = history[history.length - 1]; if (last){ entry = last.q; caret = entry.length; renderLcd(); } }
-  else if (k.length === 1 && /[0-9a-zA-Z.+\-*/^()!%,π ]/.test(k)){ e.preventDefault(); lastErr = ''; insert(k); popNext = true; renderLcd(); }
+  else if (k === 'ArrowUp') recall();
+  else if (k.length === 1 && /[0-9a-zA-Z.+\-*/^()!%,π ]/.test(k)){ e.preventDefault(); lastErr = ''; type(k); popNext = true; renderLcd(); }
 });
 buildKeys();
 if (!CALM.matches){ $('screen').classList.add('boot'); $('v-calc').classList.add('booting'); setTimeout(() => { $('screen').classList.remove('boot'); $('v-calc').classList.remove('booting'); }, 1100); } setSci(sciOn); renderLcd();
 
 /* ================= GRAPH view ================= */
-const COLORS = ['', '#b4231f', '#1d4ed8', '#7c3aed']; // Y1 follows the screen ink colour
+const COLORS = ['', '', '', '']; // set in drawGraph to suit a light or dark screen
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let fx = store.get('fx', [{ e: 'sin(x)', on: true }, { e: 'x^2/4-3', on: true }, { e: '', on: true }, { e: '', on: true }]);
+let fx = store.get('fx', [{ e: '4sin(36x)', on: true }, { e: 'x^2/4-3', on: true }, { e: '', on: true }, { e: '', on: true }]);
 function buildFx(){
-  $('fxlist').innerHTML = fx.map((f, i) => `<div class="fxrow"><label style="color:${['var(--orange)','#ff5d5d','#38bdf8','#a78bfa'][i]}">Y${i + 1}=</label><input type="text" data-i="${i}" value="${esc(f.e)}" placeholder="e.g. 2x+1" autocapitalize="off" autocomplete="off" spellcheck="false"><input type="checkbox" data-c="${i}" ${f.on ? 'checked' : ''} aria-label="Show Y${i + 1}"></div>`).join('');
+  $('fxlist').innerHTML = fx.map((f, i) => `<div class="fxrow"><label style="color:${['var(--ink)','#ff5d5d','#5b8cff','#b58bff'][i]}">Y${i + 1}=</label><input type="text" data-i="${i}" value="${esc(f.e)}" placeholder="e.g. 2x+1" autocapitalize="off" autocomplete="off" spellcheck="false"><input type="checkbox" data-c="${i}" ${f.on ? 'checked' : ''} aria-label="Show Y${i + 1}"></div>`).join('');
   $('fxlist').querySelectorAll('input[type=text]').forEach(inp => inp.addEventListener('input', () => { fx[inp.dataset.i].e = inp.value; store.set('fx', fx); drawGraph(); }));
   $('fxlist').querySelectorAll('input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => { fx[cb.dataset.c].on = cb.checked; store.set('fx', fx); drawGraph(); }));
 }
@@ -591,57 +649,65 @@ function drawGraph(){
   if (!(win.xmax > win.xmin && win.ymax > win.ymin)) return;
   const sx = x => (x - win.xmin) / (win.xmax - win.xmin) * w, sy = y => h - (y - win.ymin) / (win.ymax - win.ymin) * h;
   const LCD = cssVar('--lcd') || '#b8c99a', INK = cssVar('--lcd-ink') || '#1e2a12';
-  COLORS[0] = INK;
+  const dark = parseInt(INK.slice(1, 3), 16) > 128;
+  [INK, dark ? '#ff7a6b' : '#b4231f', dark ? '#7ab0ff' : '#1d4ed8', dark ? '#c9a5ff' : '#7c3aed'].forEach((c, i) => COLORS[i] = c);
   ctx.fillStyle = LCD; ctx.fillRect(0, 0, w, h);
   // grid
   ctx.fillStyle = INK; ctx.globalAlpha = 0.25;
   const xs = niceStep(win.xmax - win.xmin), ys = niceStep(win.ymax - win.ymin);
-  for (let gx = Math.ceil(win.xmin / xs) * xs; gx <= win.xmax; gx += xs) for (let gy = Math.ceil(win.ymin / ys) * ys; gy <= win.ymax; gy += ys) ctx.fillRect(Math.round(sx(gx)) - 1, Math.round(sy(gy)) - 1, 2, 2);
+  for (let gx = Math.ceil(win.xmin / xs) * xs; gx <= win.xmax; gx += xs) for (let gy = Math.ceil(win.ymin / ys) * ys; gy <= win.ymax; gy += ys) ctx.fillRect(Math.round(sx(gx)), Math.round(sy(gy)), 1, 1);
   ctx.globalAlpha = 1;
   // axes
   ctx.fillStyle = INK;
-  if (win.ymin <= 0 && win.ymax >= 0) ctx.fillRect(0, Math.round(sy(0)) - 1, w, 2);
-  if (win.xmin <= 0 && win.xmax >= 0) ctx.fillRect(Math.round(sx(0)) - 1, 0, 2, h);
-  ctx.font = '9px "Press Start 2P", monospace';
-  ctx.fillText(fmt(win.xmax), w - ctx.measureText(fmt(win.xmax)).width - 3, Math.min(h - 4, Math.max(12, sy(0) - 5)));
-  ctx.fillText(fmt(win.ymax), Math.min(w - 50, Math.max(4, sx(0) + 5)), 12);
-  // curves: chunky 2px "pixels"
+  if (win.ymin <= 0 && win.ymax >= 0) ctx.fillRect(0, Math.round(sy(0)), w, 1);
+  if (win.xmin <= 0 && win.xmax >= 0) ctx.fillRect(Math.round(sx(0)), 0, 1, h);
+  // tick marks on the axes
+  if (win.ymin <= 0 && win.ymax >= 0) for (let gx = Math.ceil(win.xmin / xs) * xs; gx <= win.xmax; gx += xs) ctx.fillRect(Math.round(sx(gx)), Math.round(sy(0)) - 1, 1, 3);
+  if (win.xmin <= 0 && win.xmax >= 0) for (let gy = Math.ceil(win.ymin / ys) * ys; gy <= win.ymax; gy += ys) ctx.fillRect(Math.round(sx(0)) - 1, Math.round(sy(gy)), 3, 1);
+  const lx = fmt(win.xmax), ly = fmt(win.ymax);
+  tiny(ctx, lx, w - lx.length * 4 - 1, Math.min(h - 7, Math.max(9, Math.round(sy(0)) - 8)));
+  tiny(ctx, ly, Math.min(w - ly.length * 4 - 1, Math.max(2, Math.round(sx(0)) + 3)), 2);
+  // curves: one plotted pixel wide, with a soft pixel shadow on the glass
   const fns = compiled();
   fns.forEach((f, i) => {
     if (!f || f === 'err') return;
     ctx.fillStyle = COLORS[i];
-    let prev = null;
-    for (let px = 0; px <= w; px += 1){
-      const x = win.xmin + px / w * (win.xmax - win.xmin);
+    let prev = null; const dots = [];
+    for (let px = 0; px < w; px++){
+      const x = win.xmin + (px + .5) / w * (win.xmax - win.xmin);
       let y; try { y = f({ x, ans }); } catch { y = NaN; }
       if (!isFinite(y)) { prev = null; continue; }
-      const py = sy(y);
-      if (prev !== null && Math.abs(py - prev) < h){
-        const lo = Math.min(py, prev), hi = Math.max(py, prev);
-        ctx.fillRect(px - 1, Math.max(-2, lo) - 1, 2, Math.min(h + 2, hi) - Math.max(-2, lo) + 2);
-      } else ctx.fillRect(px - 1, py - 1, 2, 2);
+      const py = Math.round(Math.max(-h, Math.min(2 * h, sy(y))));
+      if (prev !== null && Math.abs(py - prev) < h){ const step = Math.sign(py - prev); dots.push([px, step ? Math.min(py, prev + step) : py, step ? Math.abs(py - prev) : 1]); }
+      else dots.push([px, py, 1]);
       prev = py;
     }
+    ctx.globalAlpha = .18; ctx.fillStyle = INK; dots.forEach(([a, b, n]) => ctx.fillRect(a + 1, b + 1, 1, n));
+    ctx.globalAlpha = 1; ctx.fillStyle = COLORS[i]; dots.forEach(([a, b, n]) => ctx.fillRect(a, b, 1, n));
   });
   // trace
   if (traceX !== null){
+    ctx.fillStyle = INK; ctx.globalAlpha = .4; for (let y = 0; y < h; y += 3) ctx.fillRect(Math.round(sx(traceX)), y, 1, 2); ctx.globalAlpha = 1;
     const parts = [];
     fns.forEach((f, i) => {
       if (!f || f === 'err') { if (f === 'err') parts.push(`Y${i + 1}: ERR`); return; }
       let y; try { y = f({ x: traceX, ans }); } catch { y = NaN; }
       parts.push(`Y${i + 1}=${fmt(y)}`);
-      if (isFinite(y)){ ctx.fillStyle = COLORS[i]; ctx.fillRect(sx(traceX) - 4, sy(y) - 4, 8, 8); ctx.fillStyle = LCD; ctx.fillRect(sx(traceX) - 2, sy(y) - 2, 4, 4); }
+      if (isFinite(y)){ const a = Math.round(sx(traceX)), b = Math.round(sy(y)); ctx.fillStyle = COLORS[i]; ctx.fillRect(a - 2, b - 2, 5, 5); ctx.fillStyle = LCD; ctx.fillRect(a - 1, b - 1, 3, 3); ctx.fillStyle = COLORS[i]; ctx.fillRect(a, b, 1, 1); }
     });
     $('trace').textContent = `X=${fmt(traceX)}  ` + parts.join('  ');
   } else {
     const errs = fns.map((f, i) => f === 'err' ? `Y${i + 1}: ERR:SYNTAX` : null).filter(Boolean);
-    $('trace').textContent = errs.length ? errs.join('  ') : 'Drag or tap the graph to TRACE.';
+    $('trace').textContent = errs.length ? errs.join('  ') : angle === 'DEG' && win.xmax - win.xmin < 90 && fx.some(f => f.on && /(sin|cos|tan)\(?x/i.test(f.e)) ? 'In DEG mode a wave is 360 wide. Tap ZTRIG to see it.' : 'Drag or tap the graph to TRACE.';
   }
   drawTable(fns);
 }
+// 3×5 digits for the axis labels.
+const DIG = { 0: [7,5,5,5,7], 1: [2,6,2,2,7], 2: [7,1,7,4,7], 3: [7,1,7,1,7], 4: [5,5,7,1,1], 5: [7,4,7,1,7], 6: [7,4,7,5,7], 7: [7,1,1,1,1], 8: [7,5,7,5,7], 9: [7,5,7,1,7], '-': [0,0,7,0,0], '.': [0,0,0,0,2], E: [7,4,7,4,7] };
+function tiny(ctx, str, x, y){ [...str].forEach((c, i) => (DIG[c] || []).forEach((row, r) => { for (let b = 0; b < 3; b++) if (row & (4 >> b)) ctx.fillRect(x + i * 4 + b, y + r, 1, 1); })); }
 function drawTable(fns){
   const start = +$('tStart').value || 0, step = +$('tStep').value || 1, cols = fns.map((f, i) => f && f !== 'err' ? i : -1).filter(i => i >= 0);
-  let html = '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:left;padding:4px;color:var(--orange)">X</th>' + cols.map(i => `<th style="text-align:right;padding:4px;color:var(--teal)">Y${i + 1}</th>`).join('') + '</tr>';
+  let html = '<table style="width:100%;border-collapse:collapse;font-size:20px"><tr><th style="text-align:left;padding:4px;color:var(--orange)">X</th>' + cols.map(i => `<th style="text-align:right;padding:4px;color:var(--teal)">Y${i + 1}</th>`).join('') + '</tr>';
   for (let r = 0; r < 8; r++){
     const x = start + r * step;
     html += `<tr style="border-top:1px dashed var(--line)"><td style="padding:4px">${fmt(x)}</td>` + cols.map(i => { let y; try { y = fns[i]({ x, ans }); } catch { y = NaN; } return `<td style="text-align:right;padding:4px">${nice(y)}</td>`; }).join('') + '</tr>';
@@ -659,35 +725,36 @@ function traceAt(e){ const cv = $('plot'), r = cv.getBoundingClientRect(), w = W
 let dragging = false;
 $('plot').addEventListener('pointerdown', e => { dragging = true; $('plot').setPointerCapture(e.pointerId); traceAt(e); });
 $('plot').addEventListener('pointermove', e => { if (dragging) traceAt(e); });
-$('plot').addEventListener('pointerup', () => dragging = false);
+['pointerup', 'pointercancel'].forEach(t => $('plot').addEventListener(t, () => dragging = false));
 buildFx();
 
 /* ================= CONVERT view ================= */
 // Each unit: factor to the category's base unit. Temperature uses functions.
 const UNITS = {
-  '🍳 Cooking': { base: 'ml', units: {
-    'tsp (US)': 4.92892, 'tbsp (US)': 14.7868, 'fl oz (US)': 29.5735, 'cup (US)': 236.588, 'pint (US)': 473.176, 'quart (US)': 946.353, 'gallon (US)': 3785.41,
-    'ml': 1, 'liter': 1000, 'cup (metric)': 250, 'tbsp (metric)': 15, 'tsp (metric)': 5, 'cup (UK)': 284.131, 'fl oz (UK)': 28.4131, 'pint (UK)': 568.261,
-    'pinch': 0.308, 'dash': 0.616, 'stick butter (vol)': 118.294
-  }, hint: 'Volume measures. For flour, sugar or butter by weight, use the 🧈 Baking tab.' },
-  '🧈 Baking': { base: 'g', ingredient: true, units: { 'gram': 1, 'kilogram': 1000, 'ounce': 28.3495, 'pound': 453.592, 'cup': 'cup', 'tbsp': 'tbsp', 'tsp': 'tsp', 'stick (butter)': 113.4 },
+  'Cooking': { base: 'ml', units: {
+    'tsp (US)': 4.92892159375, 'tbsp (US)': 14.78676478125, 'fl oz (US)': 29.5735295625, 'cup (US)': 236.5882365, 'pint (US)': 473.176473, 'quart (US)': 946.352946, 'gallon (US)': 3785.411784,
+    'ml': 1, 'liter': 1000, 'cup (metric)': 250, 'tbsp (metric)': 15, 'tsp (metric)': 5, 'cup (UK)': 284.130625, 'fl oz (UK)': 28.4130625, 'pint (UK)': 568.26125,
+    'pinch': 0.308057599609375, 'dash': 0.61611519921875, 'stick butter (vol)': 118.29411825
+  }, hint: 'Volume measures. For flour, sugar or butter by weight, use Baking.' },
+  'Baking': { base: 'g', ingredient: true, units: { 'gram': 1, 'kilogram': 1000, 'ounce': 28.349523125, 'pound': 453.59237, 'cup': 'cup', 'tbsp': 'tbsp', 'tsp': 'tsp', 'stick (butter)': 113.5 },
     densities: { 'All-purpose flour': 125, 'Bread flour': 127, 'Whole wheat flour': 120, 'Granulated sugar': 200, 'Brown sugar (packed)': 220, 'Powdered sugar': 120, 'Butter': 227, 'Milk': 245, 'Water': 237, 'Honey': 340, 'Oil': 218, 'Rolled oats': 90, 'Cocoa powder': 85, 'Rice (uncooked)': 185, 'Salt (table)': 292, 'Chocolate chips': 170 },
     hint: 'Grams per US cup vary by ingredient — pick one above. Values are typical spooned-and-leveled weights.' },
-  '📏 Distance': { base: 'm', units: { 'millimeter': 0.001, 'centimeter': 0.01, 'meter': 1, 'kilometer': 1000, 'inch': 0.0254, 'foot': 0.3048, 'yard': 0.9144, 'mile': 1609.344, 'nautical mile': 1852, 'light-year': 9.4607e15 } },
-  '⚖️ Weight': { base: 'g', units: { 'milligram': 0.001, 'gram': 1, 'kilogram': 1000, 'metric ton': 1e6, 'ounce': 28.349523125, 'pound': 453.59237, 'stone': 6350.29318, 'US ton': 907184.74 } },
-  '🌡 Temp': { base: 'C', temp: true, units: { 'Celsius': 0, 'Fahrenheit': 0, 'Kelvin': 0, 'Gas mark': 0 } },
-  '🚗 Speed': { base: 'm/s', units: { 'm/s': 1, 'km/h': 1 / 3.6, 'mph': 0.44704, 'knot': 0.514444, 'ft/s': 0.3048, 'min/mile (pace)': 'pace', 'min/km (pace)': 'pacek' } },
-  '⬛ Area': { base: 'm²', units: { 'cm²': 1e-4, 'm²': 1, 'km²': 1e6, 'in²': 0.00064516, 'ft²': 0.09290304, 'yd²': 0.83612736, 'acre': 4046.8564224, 'hectare': 1e4, 'mi²': 2589988.110336 } },
-  '🧊 Volume': { base: 'l', units: { 'ml': 0.001, 'liter': 1, 'm³': 1000, 'in³': 0.016387064, 'ft³': 28.316846592, 'gallon (US)': 3.785411784, 'gallon (UK)': 4.54609, 'barrel (oil)': 158.987294928 } },
-  '⏱ Time': { base: 's', units: { 'second': 1, 'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800, 'month (avg)': 2629746, 'year': 31556952 } },
-  '⛽ Fuel': { base: 'km/l', units: { 'mpg (US)': 0.425144, 'mpg (UK)': 0.354006, 'km/l': 1, 'L/100km': 'inv' } },
-  '💾 Data': { base: 'B', units: { 'bit': 0.125, 'byte': 1, 'KB': 1e3, 'MB': 1e6, 'GB': 1e9, 'TB': 1e12, 'KiB': 1024, 'MiB': 1048576, 'GiB': 1073741824 } },
-  '⚡ Energy': { base: 'J', units: { 'joule': 1, 'kilojoule': 1000, 'calorie': 4.184, 'kcal (food Cal)': 4184, 'watt-hour': 3600, 'kWh': 3.6e6, 'BTU': 1055.06 } },
-  '🌀 Pressure': { base: 'Pa', units: { 'pascal': 1, 'kPa': 1000, 'bar': 1e5, 'psi': 6894.757, 'atm': 101325, 'mmHg': 133.322 } },
-  '📐 Angle': { base: 'deg', units: { 'degree': 1, 'radian': 180 / Math.PI, 'gradian': 0.9, 'turn': 360, 'arcminute': 1 / 60, 'arcsecond': 1 / 3600 } }
+  'Distance': { base: 'm', units: { 'millimeter': 0.001, 'centimeter': 0.01, 'meter': 1, 'kilometer': 1000, 'inch': 0.0254, 'foot': 0.3048, 'yard': 0.9144, 'mile': 1609.344, 'nautical mile': 1852, 'light-year': 9.4607304725808e15 } },
+  'Weight': { base: 'g', units: { 'milligram': 0.001, 'gram': 1, 'kilogram': 1000, 'metric ton': 1e6, 'ounce': 28.349523125, 'pound': 453.59237, 'stone': 6350.29318, 'US ton': 907184.74 } },
+  'Temp': { base: 'C', temp: true, units: { 'Celsius': 0, 'Fahrenheit': 0, 'Kelvin': 0, 'Gas mark': 0 } },
+  'Speed': { base: 'm/s', units: { 'm/s': 1, 'km/h': 1 / 3.6, 'mph': 0.44704, 'knot': 1852 / 3600, 'ft/s': 0.3048, 'min/mile (pace)': 'pace', 'min/km (pace)': 'pacek' } },
+  'Area': { base: 'm²', units: { 'cm²': 1e-4, 'm²': 1, 'km²': 1e6, 'in²': 0.00064516, 'ft²': 0.09290304, 'yd²': 0.83612736, 'acre': 4046.8564224, 'hectare': 1e4, 'mi²': 2589988.110336 } },
+  'Volume': { base: 'l', units: { 'ml': 0.001, 'liter': 1, 'm³': 1000, 'in³': 0.016387064, 'ft³': 28.316846592, 'gallon (US)': 3.785411784, 'gallon (UK)': 4.54609, 'barrel (oil)': 158.987294928 } },
+  'Time': { base: 's', units: { 'second': 1, 'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800, 'month (avg)': 2629746, 'year': 31556952 } },
+  'Fuel': { base: 'km/l', units: { 'mpg (US)': 0.42514370743, 'mpg (UK)': 0.35400618996, 'km/l': 1, 'L/100km': 'inv' } },
+  'Data': { base: 'B', units: { 'bit': 0.125, 'byte': 1, 'KB': 1e3, 'MB': 1e6, 'GB': 1e9, 'TB': 1e12, 'KiB': 1024, 'MiB': 1048576, 'GiB': 1073741824 } },
+  'Energy': { base: 'J', units: { 'joule': 1, 'kilojoule': 1000, 'calorie': 4.184, 'kcal (food Cal)': 4184, 'watt-hour': 3600, 'kWh': 3.6e6, 'BTU': 1055.05585262 } },
+  'Pressure': { base: 'Pa', units: { 'pascal': 1, 'kPa': 1000, 'bar': 1e5, 'psi': 6894.757293168, 'atm': 101325, 'mmHg': 133.322387415 } },
+  'Angle': { base: 'deg', units: { 'degree': 1, 'radian': 180 / Math.PI, 'gradian': 0.9, 'turn': 360, 'arcminute': 1 / 60, 'arcsecond': 1 / 3600 } }
 };
-const DEFAULTS = { '🍳 Cooking': ['cup (US)', 'ml'], '🧈 Baking': ['cup', 'gram'], '📏 Distance': ['mile', 'kilometer'], '⚖️ Weight': ['pound', 'kilogram'], '🌡 Temp': ['Fahrenheit', 'Celsius'], '🚗 Speed': ['mph', 'km/h'], '⛽ Fuel': ['mpg (US)', 'L/100km'] };
-let cat = store.get('cat', '🍳 Cooking'); if (!UNITS[cat]) cat = '🍳 Cooking';
+const DEFAULTS = { 'Cooking': ['cup (US)', 'ml'], 'Baking': ['cup', 'gram'], 'Distance': ['mile', 'kilometer'], 'Weight': ['pound', 'kilogram'], 'Temp': ['Fahrenheit', 'Celsius'], 'Speed': ['mph', 'km/h'], 'Fuel': ['mpg (US)', 'L/100km'] };
+const CAT_ART = { Cooking: 'pan', Baking: 'butter', Distance: 'ruler', Weight: 'weight', Temp: 'temp', Speed: 'speed', Area: 'area', Volume: 'cube', Time: 'glass', Fuel: 'fuel', Data: 'disk', Energy: 'bolt', Pressure: 'gauge', Angle: 'angle' };
+let cat = String(store.get('cat', 'Cooking')).replace(/^[^A-Za-z]+/, ''); // was saved with an emoji in front if (!UNITS[cat]) cat = 'Cooking';
 let ingredient = store.get('ingredient', 'All-purpose flour');
 function tempToC(v, u){ return u === 'Celsius' ? v : u === 'Fahrenheit' ? (v - 32) * 5 / 9 : u === 'Kelvin' ? v - 273.15 : 125 + v * 13; }
 function cToTemp(c, u){ return u === 'Celsius' ? c : u === 'Fahrenheit' ? c * 9 / 5 + 32 : u === 'Kelvin' ? c + 273.15 : (c - 125) / 13; }
@@ -710,19 +777,20 @@ function fromBase(b, u, C){
   return b / f;
 }
 function parseAmount(s){ // accepts "1 1/2", "3/4", "2.5", or a full expression
-  s = String(s).trim(); let m;
+  s = String(s).trim().replace(/(\d),(?=\d{3}(\D|$))/g, '$1').replace(/[½¼¾⅓⅔⅛⅜⅝⅞]/g, c => ' ' + { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' }[c]).trim(); let m;
   if ((m = s.match(/^(\d+)\s+(\d+)\/(\d+)$/))) return +m[1] + m[2] / m[3];
   try { return parse(s)({ x: 0, ans }); } catch { return NaN; }
 }
 function nice(n){ if (!isFinite(n)) return '—'; const a = Math.abs(n); return a !== 0 && (a < 0.001 || a >= 1e9) ? n.toExponential(4) : String(parseFloat(n.toPrecision(6))); }
 function buildCats(){
-  $('cats').innerHTML = Object.keys(UNITS).map(c => `<button data-c="${c}" class="${c === cat ? 'on' : ''}">${c}</button>`).join('');
+  $('cats').innerHTML = Object.keys(UNITS).map(c => `<button data-c="${c}" class="${c === cat ? 'on' : ''}" aria-pressed="${c === cat}">${ART.icon(CAT_ART[c])}${c}</button>`).join('');
   $('cats').querySelectorAll('button').forEach(b => b.onclick = () => { cat = b.dataset.c; store.set('cat', cat); buildCats(); buildUnits(); });
 }
 function buildUnits(){
   const C = UNITS[cat], names = Object.keys(C.units), [d1, d2] = DEFAULTS[cat] || [names[0], names[1]];
+  const kept = store.get('units', {})[cat] || [], [u1, u2] = [kept[0] in C.units ? kept[0] : d1, kept[1] in C.units ? kept[1] : d2];
   const opt = sel => names.map(n => `<option ${n === sel ? 'selected' : ''}>${n}</option>`).join('');
-  $('cFrom').innerHTML = opt(d1); $('cTo').innerHTML = opt(d2);
+  $('cFrom').innerHTML = opt(u1); $('cTo').innerHTML = opt(u2);
   let ing = document.getElementById('cIng');
   if (C.ingredient){
     if (!ing){ ing = document.createElement('select'); ing.id = 'cIng'; ing.setAttribute('aria-label', 'Ingredient'); const wrap = document.createElement('div'); wrap.className = 'full'; wrap.appendChild(ing); $('cIn').parentNode.after(wrap); ing.onchange = () => { ingredient = ing.value; store.set('ingredient', ingredient); convert(); }; }
@@ -734,9 +802,10 @@ function buildUnits(){
 }
 function convert(){
   const C = UNITS[cat], v = parseAmount($('cIn').value), from = $('cFrom').value, to = $('cTo').value;
+  store.set('units', { ...store.get('units', {}), [cat]: [from, to] });
   if (!isFinite(v)){ $('cOut').textContent = '—'; $('cAll').innerHTML = ''; return; }
   const b = toBase(v, from, C);
-  $('cOut').textContent = `${nice(v)} ${from} = ${nice(fromBase(b, to, C))} ${to}`;
+  $('cOut').innerHTML = `<small>${nice(v)} ${esc(from)} =</small>${nice(fromBase(b, to, C))} ${esc(to)}`;
   $('cAll').innerHTML = Object.keys(C.units).filter(u => u !== from).map(u => `<li><span>${u}</span><b>${nice(fromBase(b, u, C))}</b></li>`).join('');
 }
 $('cIn').addEventListener('input', convert); $('cFrom').onchange = convert; $('cTo').onchange = convert;
@@ -756,7 +825,7 @@ function scaleRecipe(){
   const k = (+$('rTo').value || 1) / (+$('rFrom').value || 1);
   store.set('recipe', $('rIn').value);
   $('rOut').innerHTML = $('rIn').value.split('\n').filter(l => l.trim()).map(line => {
-    const m = line.trim().match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d*\.?\d+)\s*(.*)$/);
+    const m = line.trim().match(/^(\d*\s*[½¼¾⅓⅔⅛⅜⅝⅞]|\d+\s+\d+\/\d+|\d+\/\d+|\d*\.?\d+)\s*(.*)$/);
     if (!m) return `<li><span>${esc(line)}</span><b>—</b></li>`;
     return `<li><span>${esc(m[2])}</span><b>${kitchen(parseAmount(m[1]) * k)}</b></li>`;
   }).join('');
@@ -775,7 +844,7 @@ function stats(){
   const lower = sorted.slice(0, Math.floor(n / 2)), upper = sorted.slice(Math.ceil(n / 2));
   const counts = {}; xs.forEach(x => counts[x] = (counts[x] || 0) + 1); const top = Math.max(...Object.values(counts));
   const mode = top > 1 ? Object.keys(counts).filter(k => counts[k] === top).join(', ') : 'none';
-  const rows = [['x̄ MEAN', mean], ['Σx SUM', sum], ['n', n], ['MED', med(sorted)], ['Sx (SAMPLE)', n > 1 ? Math.sqrt(ss / (n - 1)) : NaN], ['σx (POP)', Math.sqrt(ss / n)], ['MINX', sorted[0]], ['MAXX', sorted[n - 1]], ['Q1', lower.length ? med(lower) : NaN], ['Q3', upper.length ? med(upper) : NaN], ['Σx²', xs.reduce((a, b) => a + b * b, 0)], ['MODE', mode]];
+  const rows = [[ART.glyph('xbar') + ' MEAN', mean], [ART.glyph('sum') + 'x SUM', sum], ['n', n], ['MED', med(sorted)], ['Sx (SAMPLE)', n > 1 ? Math.sqrt(ss / (n - 1)) : NaN], [ART.glyph('sigma') + 'x (POP)', Math.sqrt(ss / n)], ['MINX', sorted[0]], ['MAXX', sorted[n - 1]], ['Q1', lower.length ? med(lower) : NaN], ['Q3', upper.length ? med(upper) : NaN], [ART.glyph('sum') + 'x²', xs.reduce((a, b) => a + b * b, 0)], ['MODE', mode]];
   $('sOut').innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${typeof v === 'number' ? (isNaN(v) ? '—' : fmt(v)) : esc(v)}</b></div>`).join('');
 }
 $('sIn').value = store.get('list', '4, 8, 15, 16, 23, 42');
@@ -783,13 +852,14 @@ $('sIn').addEventListener('input', stats); stats();
 function tips(){
   const bill = +$('tipBill').value || 0, pct = +$('tipPct').value || 0, ppl = Math.max(1, +$('tipPpl').value || 1), tip = bill * pct / 100;
   const pctOf = +$('pctOf').value || 0;
-  $('tipOut').innerHTML = `<li><span>Tip</span><b>$${tip.toFixed(2)}</b></li><li><span>Total</span><b>$${(bill + tip).toFixed(2)}</b></li><li><span>Each (${ppl})</span><b>$${((bill + tip) / ppl).toFixed(2)}</b></li><li><span>${pctOf}% of $${bill}</span><b>$${(bill * pctOf / 100).toFixed(2)}</b></li><li><span>$${bill} − ${pctOf}% off</span><b>$${(bill * (1 - pctOf / 100)).toFixed(2)}</b></li>`;
+  $('tipOut').innerHTML = `<li><span>Tip</span><b>$${tip.toFixed(2)}</b></li><li><span>Total</span><b>$${(bill + tip).toFixed(2)}</b></li><li><span>Each (${ppl})</span><b>$${((bill + tip) / ppl).toFixed(2)}</b></li><li><span>${pctOf}% of $${bill}</span><b>$${(bill * pctOf / 100).toFixed(2)}</b></li><li><span>$${bill} with ${pctOf}% off</span><b>$${(bill * (1 - pctOf / 100)).toFixed(2)}</b></li>`;
 }
 ['tipBill','tipPct','tipPpl','pctOf'].forEach(id => $(id).addEventListener('input', tips)); tips();
 
 /* ================= Tabs ================= */
 function show(v){
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  document.querySelectorAll('.tabs button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.toggleAttribute('aria-current', b.dataset.v === v); });
+  scrollTo(0, 0);
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   store.set('tab', v);
   if (v === 'graph') drawGraph();
